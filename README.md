@@ -17,6 +17,9 @@ PeopleFlow is a Google Sheets add-on designed to help small businesses and HR de
     *   Manage onboarding and offboarding processes with customizable checklists.
 *   **Reporting:**
     *   Generate simple reports on employee demographics, department distribution, or tenure.
+*   **Guarded CSV Export:**
+    *   Exporting the directory writes personal data out of the sheet into a standalone file, so it is deliberately deliberate. You pick the columns first; `Salary`, `Birth Date`, `Address`, `Emergency Contact Name`, `Emergency Contact Phone` and `Performance Rating` are **unchecked by default**. A confirmation dialog then names every sensitive field still included before anything is written.
+    *   The CSV is created inside a **PeopleFlow Exports** Drive folder and forced to `Access.PRIVATE` / `Permission.NONE`, rather than landing in the Drive root with default visibility. If sharing cannot be set, the result says so instead of claiming the file is private.
 
 ## 3. Technical Stack
 

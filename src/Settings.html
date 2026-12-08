@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleFlow Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 100%;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      color: white;
+      padding: 16px;
+      margin: -16px -16px 20px -16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.3);
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #3c4043;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 13px;
+      background-color: white;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: normal;
+      font-size: 13px;
+      color: #3c4043;
+      cursor: pointer;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+    }
+
+    .btn-primary {
+      background-color: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1557b0;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: #f1f3f4;
+      color: #3c4043;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e8eaed;
+    }
+
+    .btn:disabled {
+      background-color: #f1f3f4;
+      color: #9aa0a6;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-group .btn {
+      flex: 1;
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .alert-success {
+      background-color: #e8f5e8;
+      color: #137333;
+      border: 1px solid #c4e7c4;
+    }
+
+    .alert-error {
+      background-color: #fce8e6;
+      color: #d93025;
+      border: 1px solid #f8bbb6;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #5f6368;
+    }
+
+    .help-text {
+      font-size: 11px;
+      color: #5f6368;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚙️ PeopleFlow Settings</h1>
+      <p>Configure your HR workspace</p>
+    </div>
+
+    <div id="settings-loading" class="loading">Loading settings...</div>
+
+    <form id="settings-form" style="display: none;">
+      <div class="form-group">
+        <label for="companyName">Company Name</label>
+        <input type="text" id="companyName" name="companyName">
+      </div>
+
+      <div class="form-group">
+        <label for="hrEmail">HR Email</label>
+        <input type="email" id="hrEmail" name="hrEmail">
+        <div class="help-text">Used as the HR contact address</div>
+      </div>
+
+      <div class="form-group">
+        <label for="notificationEmail">Notification Email</label>
+        <input type="email" id="notificationEmail" name="notificationEmail">
+        <div class="help-text">Where PeopleFlow notifications are sent</div>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="sendWelcomeEmail" name="sendWelcomeEmail">
+          Send welcome email to new employees
+        </label>
+      </div>
+
+      <div class="form-group">
+        <label class="checkbox-label">
+          <input type="checkbox" id="autoCreateOnboarding" name="autoCreateOnboarding">
+          Auto-create onboarding checklist for new hires
+        </label>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn btn-primary" id="save-btn">Save Settings</button>
+        <button type="button" class="btn btn-secondary" onclick="loadSettings()">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+    function loadSettings() {
+      document.getElementById('settings-loading').style.display = 'block';
+
+      google.script.run
+        .withSuccessHandler(function(settings) {
+          document.getElementById('companyName').value = settings.companyName || '';
+          document.getElementById('hrEmail').value = settings.hrEmail || '';
+          document.getElementById('notificationEmail').value = settings.notificationEmail || '';
+          document.getElementById('sendWelcomeEmail').checked = !!settings.sendWelcomeEmail;
+          document.getElementById('autoCreateOnboarding').checked = !!settings.autoCreateOnboarding;
+
+          document.getElementById('settings-loading').style.display = 'none';
+          document.getElementById('settings-form').style.display = 'block';
+        })
+        .withFailureHandler(function(error) {
+          document.getElementById('settings-loading').style.display = 'none';
+          document.getElementById('settings-form').style.display = 'block';
+          showAlert('Failed to load settings: ' + error.toString(), 'error');
+        })
+        .getSettings();
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const settings = {
+        companyName: document.getElementById('companyName').value,
+        hrEmail: document.getElementById('hrEmail').value,
+        notificationEmail: document.getElementById('notificationEmail').value,
+        sendWelcomeEmail: document.getElementById('sendWelcomeEmail').checked,
+        autoCreateOnboarding: document.getElementById('autoCreateOnboarding').checked
+      };
+
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Settings';
+          if (result && result.success) {
+            showAlert(result.message || 'Settings saved successfully!', 'success');
+          } else {
+            showAlert((result && result.message) || 'Failed to save settings.', 'error');
+          }
+        })
+        .withFailureHandler(function(error) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Settings';
+          showAlert('Failed to save settings: ' + error.toString(), 'error');
+        })
+        .saveSettings(settings);
+    });
+
+    function showAlert(message, type) {
+      const existing = document.querySelector('.alert');
+      if (existing) existing.remove();
+
+      const alertDiv = document.createElement('div');
+      alertDiv.className = 'alert alert-' + type;
+      alertDiv.textContent = message;
+
+      const container = document.querySelector('.container');
+      container.insertBefore(alertDiv, container.firstChild.nextSibling);
+
+      setTimeout(function() {
+        if (alertDiv.parentNode) {
+          alertDiv.parentNode.removeChild(alertDiv);
+        }
+      }, 5000);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadSettings);
+  </script>
+</body>
+</html>

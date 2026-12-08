@@ -318,6 +318,89 @@
       font-weight: 500;
     }
 
+    .panel {
+      background-color: white;
+      padding: 12px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      font-size: 12px;
+      margin-top: 12px;
+    }
+
+    .panel h5 {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3c4043;
+      margin: 10px 0 4px;
+    }
+
+    .panel h5:first-child {
+      margin-top: 0;
+    }
+
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .panel-note {
+      font-size: 11px;
+      color: #5f6368;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .org-tree {
+      margin-top: 12px;
+      max-height: 320px;
+      overflow: auto;
+      background-color: white;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .org-node {
+      padding: 5px 6px;
+      border-left: 2px solid #e8f0fe;
+      margin-bottom: 2px;
+    }
+
+    .org-node.org-flagged {
+      border-left-color: #ea4335;
+      background-color: #fdf1f0;
+    }
+
+    .org-node-name {
+      font-weight: 500;
+      color: #1a73e8;
+      font-size: 12px;
+    }
+
+    .org-node-meta {
+      font-size: 11px;
+      color: #5f6368;
+    }
+
+    .org-node-issue {
+      font-size: 11px;
+      color: #b31412;
+      margin-top: 2px;
+    }
+
+    .org-section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #3c4043;
+      margin: 10px 4px 4px;
+    }
+
+    .org-section-title:first-child {
+      margin-top: 0;
+    }
+
     .loading {
       text-align: center;
       padding: 20px;
@@ -408,7 +491,7 @@
       
       .tab {
         flex-basis: 33.333%;
-        font-size: 10px;
+        font-size: 11px;
       }
       
       .form-row {
@@ -445,10 +528,10 @@
 
       <div class="filter-section">
         <div class="filter-row">
-          <select id="department-filter">
+          <select id="department-filter" aria-label="Filter by department">
             <option value="">All Departments</option>
           </select>
-          <select id="status-filter">
+          <select id="status-filter" aria-label="Filter by status">
             <option value="">All Status</option>
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
@@ -615,13 +698,40 @@
 
       <div class="btn-group">
         <button class="btn btn-primary" onclick="generateReport()">Generate HR Report</button>
-        <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+        <button class="btn btn-secondary" onclick="startExport()">Export Data</button>
+      </div>
+
+      <div id="export-options" class="form-group" style="display: none; margin-top: 16px; background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <label id="export-options-label">Choose the columns to export</label>
+        <p id="export-warning" style="font-size: 12px; color: #b31412; margin: 4px 0 10px;"></p>
+        <div id="export-column-list" role="group" aria-labelledby="export-options-label"></div>
+        <div class="btn-group" style="margin-top: 12px;">
+          <button class="btn btn-primary" onclick="confirmExport()">Export Selected Columns</button>
+          <button class="btn btn-secondary" onclick="cancelExport()">Cancel</button>
+        </div>
       </div>
 
       <div class="form-group" style="margin-top: 20px;">
         <label>Quick Stats</label>
         <div id="quick-stats" style="background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
           <div class="loading">Loading statistics...</div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label>Org Chart</label>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="loadOrgChart()">Build Org Chart</button>
+          <button class="btn btn-secondary" onclick="writeOrgChart()">Write to Sheet</button>
+        </div>
+        <div id="org-summary" class="panel">The reporting hierarchy is read from the Manager column of the Employee Directory.</div>
+        <div id="org-tree" class="org-tree" style="display: none;"></div>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label>Headcount</label>
+        <div id="headcount-panel" class="panel">
+          <div class="loading">Loading headcount...</div>
         </div>
       </div>
     </div>
@@ -670,6 +780,8 @@
     let selectedEmployeeIndex = -1;
     let currentEmployees = [];
     let allEmployees = [];
+
+    function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
     function switchTab(tabName) {
       document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
@@ -738,10 +850,10 @@
         
         return `
           <div class="employee-item" onclick="selectEmployee(${index})">
-            <div class="employee-name">${firstName} ${lastName}</div>
+            <div class="employee-name">${escapeHtml(firstName)} ${escapeHtml(lastName)}</div>
             <div class="employee-details">
-              ${jobTitle}${department ? ' • ' + department : ''}${status ? ' • ' + status : ''}<br>
-              ${email}
+              ${escapeHtml(jobTitle)}${department ? ' • ' + escapeHtml(department) : ''}${status ? ' • ' + escapeHtml(status) : ''}<br>
+              ${escapeHtml(email)}
             </div>
           </div>
         `;
@@ -773,7 +885,7 @@
           const select = document.getElementById('department-filter');
           select.innerHTML = '<option value="">All Departments</option>';
           departments.forEach(dept => {
-            select.innerHTML += `<option value="${dept}">${dept}</option>`;
+            select.innerHTML += `<option value="${escapeHtml(dept)}">${escapeHtml(dept)}</option>`;
           });
         })
         .getDepartments();
@@ -963,7 +1075,7 @@
             result.data.forEach((employee, index) => {
               const name = `${employee[1]} ${employee[2]}`;
               const id = employee[0];
-              select.innerHTML += `<option value="${index}">${name} (${id})</option>`;
+              select.innerHTML += `<option value="${index}">${escapeHtml(name)} (${escapeHtml(id)})</option>`;
             });
           }
         })
@@ -1064,32 +1176,105 @@
         .generateHRReport();
     }
 
-    function exportData() {
+    // Export is a two-step flow: choose columns, then confirm. Sensitive columns
+    // are unchecked by default so personal data is never exported by accident.
+    function startExport() {
       const btn = event.target;
       btn.disabled = true;
+      btn.textContent = 'Loading...';
+
+      google.script.run
+        .withSuccessHandler(function(info) {
+          btn.disabled = false;
+          btn.textContent = 'Export Data';
+
+          if (!info.success) {
+            showAlert(info.message, 'error');
+            return;
+          }
+
+          const list = document.getElementById('export-column-list');
+          list.innerHTML = '';
+
+          info.headers.forEach(function(header, index) {
+            const isSensitive = info.sensitiveHeaders.indexOf(header) !== -1;
+            const id = 'export-col-' + index;
+            const wrapper = document.createElement('div');
+            wrapper.style.margin = '4px 0';
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.id = id;
+            checkbox.value = header;
+            checkbox.checked = !isSensitive;
+            checkbox.className = 'export-column';
+
+            const label = document.createElement('label');
+            label.setAttribute('for', id);
+            label.style.display = 'inline';
+            label.style.marginLeft = '6px';
+            label.textContent = header + (isSensitive ? ' (sensitive)' : '');
+
+            wrapper.appendChild(checkbox);
+            wrapper.appendChild(label);
+            list.appendChild(wrapper);
+          });
+
+          document.getElementById('export-warning').textContent = info.sensitiveHeaders.length
+            ? 'Sensitive columns (' + info.sensitiveHeaders.join(', ') +
+              ') are unchecked by default. Tick one only if the export genuinely needs it.'
+            : 'No sensitive personal columns were found in this directory.';
+
+          document.getElementById('export-options').style.display = 'block';
+        })
+        .withFailureHandler(function(error) {
+          btn.disabled = false;
+          btn.textContent = 'Export Data';
+          handleError(error);
+        })
+        .getEmployeeExportInfo();
+    }
+
+    function cancelExport() {
+      document.getElementById('export-options').style.display = 'none';
+    }
+
+    function confirmExport() {
+      const btn = event.target;
+      const excludeColumns = [];
+      document.querySelectorAll('.export-column').forEach(function(checkbox) {
+        if (!checkbox.checked) excludeColumns.push(checkbox.value);
+      });
+
+      btn.disabled = true;
       btn.textContent = 'Exporting...';
-      
+
       google.script.run
         .withSuccessHandler(function(result) {
+          btn.disabled = false;
+          btn.textContent = 'Export Selected Columns';
+
           if (result.success) {
-            showAlert('Data exported successfully!', 'success');
+            document.getElementById('export-options').style.display = 'none';
+            showAlert(result.message, 'success');
+          } else if (result.cancelled) {
+            showAlert(result.message, 'info');
           } else {
             showAlert(result.message, 'error');
           }
-          btn.disabled = false;
-          btn.textContent = 'Export Data';
         })
         .withFailureHandler(function(error) {
-          handleError(error);
           btn.disabled = false;
-          btn.textContent = 'Export Data';
+          btn.textContent = 'Export Selected Columns';
+          handleError(error);
         })
-        .exportEmployeeData();
+        .exportEmployeeData({ confirmed: true, excludeColumns: excludeColumns });
     }
 
     function loadReportData() {
       document.getElementById('quick-stats').innerHTML = '<div class="loading">Loading statistics...</div>';
-      
+      loadHeadcount();
+
       google.script.run
         .withSuccessHandler(function(result) {
           if (result.success) {
@@ -1107,18 +1292,207 @@
             
             let statsHtml = '<h4>Department Breakdown:</h4>';
             Object.entries(departments).forEach(([dept, count]) => {
-              statsHtml += `<div>${dept}: ${count}</div>`;
+              statsHtml += `<div>${escapeHtml(dept)}: ${escapeHtml(count)}</div>`;
             });
-            
+
             statsHtml += '<h4>Status Breakdown:</h4>';
             Object.entries(statuses).forEach(([status, count]) => {
-              statsHtml += `<div>${status}: ${count}</div>`;
+              statsHtml += `<div>${escapeHtml(status)}: ${escapeHtml(count)}</div>`;
             });
             
             document.getElementById('quick-stats').innerHTML = statsHtml;
           }
         })
         .getAllEmployees();
+    }
+
+    // Org chart: the hierarchy is derived server-side from the Manager column in
+    // one batched read. Anything the data cannot support — a manager who is not
+    // in the directory, an ambiguous name, a reporting cycle — is shown here
+    // rather than smoothed over.
+    function renderOrgNodes(nodes, flagged) {
+      return nodes.map(function(node) {
+        // Indentation is capped so a deep hierarchy cannot push the 300px
+        // sidebar into horizontal scrolling.
+        const indent = Math.min(Number(node.depth) || 0, 8) * 12 + 6;
+
+        const meta = [];
+        if (node.jobTitle) meta.push(node.jobTitle);
+        if (node.department) meta.push(node.department);
+        if (node.status) meta.push(node.status);
+        if (node.directReports > 0) {
+          meta.push(node.directReports + ' direct / ' + node.totalReports + ' total');
+        }
+
+        const issue = node.rootReason || (node.inCycle ? 'Part of a reporting cycle' : '');
+        let issueHtml = '';
+        if (issue) {
+          issueHtml = '<div class="org-node-issue">' + escapeHtml(issue) + '</div>';
+        }
+
+        const className = (flagged || node.inCycle) ? 'org-node org-flagged' : 'org-node';
+
+        return '<div class="' + escapeHtml(className) + '" style="padding-left: ' + escapeHtml(indent) + 'px;">' +
+          '<div class="org-node-name">' + escapeHtml(node.name) + '</div>' +
+          '<div class="org-node-meta">' + escapeHtml(meta.join(' • ')) + '</div>' +
+          issueHtml +
+          '</div>';
+      }).join('');
+    }
+
+    function renderOrgSummary(model) {
+      const rows = [
+        ['Employees in the directory', model.totalEmployees],
+        ['Placed in the hierarchy', model.placedCount],
+        ['Top-level (no manager listed)', model.rootCount],
+        ['Unresolved reporting line', model.unplacedCount],
+        ['Manager not found', model.orphanCount],
+        ['Manager name ambiguous', model.ambiguousCount],
+        ['Employees in a reporting cycle', model.cycleMemberCount]
+      ];
+
+      let html = '';
+      rows.forEach(function(row) {
+        html += '<div class="panel-row"><span>' + escapeHtml(row[0]) + '</span>' +
+          '<strong>' + escapeHtml(row[1]) + '</strong></div>';
+      });
+
+      if (model.cycles.length > 0) {
+        html += '<h5>Reporting cycles</h5>';
+        model.cycles.forEach(function(cycle) {
+          html += '<div class="org-node-issue">' + escapeHtml(cycle.join(' -> ')) + '</div>';
+        });
+      }
+
+      if (model.message) {
+        html += '<div class="panel-note">' + escapeHtml(model.message) + '</div>';
+      }
+
+      return html;
+    }
+
+    function loadOrgChart() {
+      const summary = document.getElementById('org-summary');
+      const tree = document.getElementById('org-tree');
+      summary.innerHTML = '<div class="loading">Building org chart...</div>';
+      tree.style.display = 'none';
+
+      google.script.run
+        .withSuccessHandler(function(model) {
+          if (!model.success) {
+            const failure = '<div class="org-node-issue">' + escapeHtml(model.message) + '</div>';
+            summary.innerHTML = failure;
+            tree.style.display = 'none';
+            return;
+          }
+
+          const summaryHtml = renderOrgSummary(model);
+          summary.innerHTML = summaryHtml;
+
+          let treeHtml = '';
+          if (model.tree.length > 0) {
+            treeHtml += '<div class="org-section-title">Reporting hierarchy</div>';
+            treeHtml += renderOrgNodes(model.tree, false);
+          }
+          if (model.unplaced.length > 0) {
+            treeHtml += '<div class="org-section-title">Unresolved reporting lines</div>';
+            treeHtml += renderOrgNodes(model.unplaced, true);
+          }
+
+          if (!treeHtml) {
+            tree.style.display = 'none';
+            return;
+          }
+
+          tree.innerHTML = treeHtml;
+          tree.style.display = 'block';
+        })
+        .withFailureHandler(function(error) {
+          summary.innerHTML = '<div class="org-node-issue">Could not build the org chart.</div>';
+          handleError(error);
+        })
+        .getOrgChart();
+    }
+
+    function writeOrgChart() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Writing...';
+
+      google.script.run
+        .withSuccessHandler(function(result) {
+          btn.disabled = false;
+          btn.textContent = 'Write to Sheet';
+
+          if (result.success) {
+            showAlert(result.message, 'success');
+          } else if (result.cancelled) {
+            showAlert(result.message, 'info');
+          } else {
+            showAlert(result.message, 'error');
+          }
+        })
+        .withFailureHandler(function(error) {
+          btn.disabled = false;
+          btn.textContent = 'Write to Sheet';
+          handleError(error);
+        })
+        .writeOrgChartToSheet();
+    }
+
+    // Headcount comes only from dates the sheet actually records. Turnover is
+    // reported when a leaving-date column exists and is left unreported when it
+    // does not, with the reason stated.
+    function renderCountList(title, items) {
+      if (!items || items.length === 0) return '';
+
+      let html = '<h5>' + escapeHtml(title) + '</h5>';
+      items.forEach(function(item) {
+        html += '<div class="panel-row"><span>' + escapeHtml(item.label) + '</span>' +
+          '<strong>' + escapeHtml(item.count) + '</strong></div>';
+      });
+      return html;
+    }
+
+    function loadHeadcount() {
+      const panel = document.getElementById('headcount-panel');
+      panel.innerHTML = '<div class="loading">Loading headcount...</div>';
+
+      google.script.run
+        .withSuccessHandler(function(summary) {
+          if (!summary.success) {
+            panel.innerHTML = '<div class="org-node-issue">' + escapeHtml(summary.message) + '</div>';
+            return;
+          }
+
+          let html = '<div class="panel-row"><span>Employees on record</span>' +
+            '<strong>' + escapeHtml(summary.totalEmployees) + '</strong></div>';
+
+          html += renderCountList('By employment status', summary.byStatus);
+          html += renderCountList('By department', summary.byDepartment);
+          html += renderCountList('Hires by year (from Start Date)', summary.hiresByYear);
+          html += renderCountList('Exits by year', summary.exitsByYear);
+
+          if (summary.missingStartDates > 0) {
+            html += '<div class="panel-note">' + escapeHtml(summary.missingStartDates) +
+              ' employee row(s) have no usable Start Date and are not counted in the hires above.</div>';
+          }
+
+          if (summary.message) {
+            html += '<div class="panel-note">' + escapeHtml(summary.message) + '</div>';
+          }
+
+          if (summary.turnoverNote) {
+            html += '<div class="panel-note">' + escapeHtml(summary.turnoverNote) + '</div>';
+          }
+
+          panel.innerHTML = html;
+        })
+        .withFailureHandler(function(error) {
+          panel.innerHTML = '<div class="org-node-issue">Could not load headcount figures.</div>';
+          handleError(error);
+        })
+        .getHeadcountSummary();
     }
 
     function loadSettings() {
