@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleFlow - HR Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #333;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      padding: 16px;
+      max-width: 100%;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
+      color: white;
+      padding: 16px;
+      margin: -16px -16px 20px -16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.3);
+    }
+
+    .header h1 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .tabs {
+      display: flex;
+      background-color: #e8f0fe;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      padding: 4px;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 8px 4px;
+      text-align: center;
+      background: none;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 500;
+      color: #5f6368;
+      transition: all 0.2s ease;
+    }
+
+    .tab.active {
+      background-color: #1a73e8;
+      color: white;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .tab:hover:not(.active) {
+      background-color: #f1f3f4;
+      color: #1a73e8;
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+      color: #3c4043;
+      font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 13px;
+      background-color: white;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+      font-family: inherit;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      min-height: 36px;
+    }
+
+    .btn-primary {
+      background-color: #1a73e8;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #1557b0;
+      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: #f1f3f4;
+      color: #3c4043;
+    }
+
+    .btn-secondary:hover {
+      background-color: #e8eaed;
+    }
+
+    .btn-danger {
+      background-color: #ea4335;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #d33b2c;
+    }
+
+    .btn-success {
+      background-color: #34a853;
+      color: white;
+    }
+
+    .btn-success:hover {
+      background-color: #2d9441;
+    }
+
+    .btn:disabled {
+      background-color: #f1f3f4;
+      color: #9aa0a6;
+      cursor: not-allowed;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn-group .btn {
+      flex: 1;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .search-box input {
+      padding-left: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #5f6368;
+      font-size: 16px;
+    }
+
+    .employee-list {
+      max-height: 400px;
+      overflow-y: auto;
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      background-color: white;
+    }
+
+    .employee-item {
+      padding: 12px;
+      border-bottom: 1px solid #f1f3f4;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .employee-item:last-child {
+      border-bottom: none;
+    }
+
+    .employee-item:hover {
+      background-color: #f8f9fa;
+    }
+
+    .employee-item.selected {
+      background-color: #e8f0fe;
+      border-left: 4px solid #1a73e8;
+    }
+
+    .employee-name {
+      font-weight: 500;
+      color: #1a73e8;
+      margin-bottom: 2px;
+    }
+
+    .employee-details {
+      font-size: 11px;
+      color: #5f6368;
+    }
+
+    .filter-section {
+      background-color: white;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background-color: white;
+      padding: 16px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1a73e8;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #5f6368;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #5f6368;
+    }
+
+    .loading::after {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #1a73e8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .alert {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+
+    .alert-success {
+      background-color: #e8f5e8;
+      color: #137333;
+      border: 1px solid #c4e7c4;
+    }
+
+    .alert-error {
+      background-color: #fce8e6;
+      color: #d93025;
+      border: 1px solid #f8bbb6;
+    }
+
+    .alert-info {
+      background-color: #e8f0fe;
+      color: #1a73e8;
+      border: 1px solid #aecbfa;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #5f6368;
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state-text {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .empty-state-subtext {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    .action-buttons {
+      position: sticky;
+      bottom: 0;
+      background-color: #f8f9fa;
+      padding: 12px 0;
+      margin: 16px -16px -16px -16px;
+      border-top: 1px solid #dadce0;
+    }
+
+    .action-buttons .btn-group {
+      margin: 0 16px;
+    }
+
+    @media (max-width: 320px) {
+      .tabs {
+        flex-wrap: wrap;
+      }
+      
+      .tab {
+        flex-basis: 33.333%;
+        font-size: 10px;
+      }
+      
+      .form-row {
+        flex-direction: column;
+      }
+      
+      .stats-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🏢 PeopleFlow</h1>
+      <p>Employee Management System</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('directory')">Directory</button>
+      <button class="tab" onclick="switchTab('add')">Add</button>
+      <button class="tab" onclick="switchTab('onboarding')">Onboard</button>
+      <button class="tab" onclick="switchTab('reports')">Reports</button>
+      <button class="tab" onclick="switchTab('settings')">Settings</button>
+    </div>
+
+    <!-- Employee Directory Tab -->
+    <div id="directory-tab" class="tab-content active">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search employees by name, department, or role...">
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-row">
+          <select id="department-filter">
+            <option value="">All Departments</option>
+          </select>
+          <select id="status-filter">
+            <option value="">All Status</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+            <option value="On Leave">On Leave</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-number" id="total-employees">0</div>
+          <div class="stat-label">Total Employees</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="active-employees">0</div>
+          <div class="stat-label">Active</div>
+        </div>
+      </div>
+
+      <div class="employee-list" id="employee-list">
+        <div class="loading">Loading employees...</div>
+      </div>
+
+      <div class="action-buttons">
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="editSelectedEmployee()" id="edit-btn" disabled>Edit</button>
+          <button class="btn btn-danger" onclick="deleteSelectedEmployee()" id="delete-btn" disabled>Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Employee Tab -->
+    <div id="add-tab" class="tab-content">
+      <form id="employee-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jobTitle">Job Title</label>
+            <input type="text" id="jobTitle" name="jobTitle">
+          </div>
+          <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" name="department">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="manager">Manager</label>
+            <input type="text" id="manager" name="manager">
+          </div>
+          <div class="form-group">
+            <label for="employmentStatus">Employment Status</label>
+            <select id="employmentStatus" name="employmentStatus">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Terminated">Terminated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="officeLocation">Office Location</label>
+          <input type="text" id="officeLocation" name="officeLocation">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="emergencyContactName">Emergency Contact Name</label>
+            <input type="text" id="emergencyContactName" name="emergencyContactName">
+          </div>
+          <div class="form-group">
+            <label for="emergencyContactPhone">Emergency Contact Phone</label>
+            <input type="tel" id="emergencyContactPhone" name="emergencyContactPhone">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="birthDate">Birth Date</label>
+            <input type="date" id="birthDate" name="birthDate">
+          </div>
+          <div class="form-group">
+            <label for="salary">Salary</label>
+            <input type="number" id="salary" name="salary" step="0.01">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="notes">Notes</label>
+          <textarea id="notes" name="notes" rows="3"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">Add Employee</button>
+          <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear Form</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Onboarding Tab -->
+    <div id="onboarding-tab" class="tab-content">
+      <div class="form-group">
+        <label for="onboard-employee">Select Employee</label>
+        <select id="onboard-employee">
+          <option value="">Choose an employee...</option>
+        </select>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-success" onclick="createOnboardingChecklist()">Create Onboarding Checklist</button>
+        <button class="btn btn-danger" onclick="createOffboardingChecklist()">Create Offboarding Checklist</button>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label>Template Management</label>
+        <div class="btn-group">
+          <button class="btn btn-secondary" onclick="setupTemplates()">Setup Templates</button>
+          <button class="btn btn-secondary" onclick="viewTemplates()">View Templates</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reports Tab -->
+    <div id="reports-tab" class="tab-content">
+      <div class="stats-container" style="grid-template-columns: 1fr;">
+        <div class="stat-card">
+          <div class="stat-number" id="report-total-employees">0</div>
+          <div class="stat-label">Total Employees</div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="generateReport()">Generate HR Report</button>
+        <button class="btn btn-secondary" onclick="exportData()">Export Data</button>
+      </div>
+
+      <div class="form-group" style="margin-top: 20px;">
+        <label>Quick Stats</label>
+        <div id="quick-stats" style="background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+          <div class="loading">Loading statistics...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Tab -->
+    <div id="settings-tab" class="tab-content">
+      <form id="settings-form">
+        <div class="form-group">
+          <label for="companyName">Company Name</label>
+          <input type="text" id="companyName" name="companyName">
+        </div>
+
+        <div class="form-group">
+          <label for="hrEmail">HR Email</label>
+          <input type="email" id="hrEmail" name="hrEmail">
+        </div>
+
+        <div class="form-group">
+          <label for="notificationEmail">Notification Email</label>
+          <input type="email" id="notificationEmail" name="notificationEmail">
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="sendWelcomeEmail" name="sendWelcomeEmail">
+            Send welcome email to new employees
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="autoCreateOnboarding" name="autoCreateOnboarding">
+            Auto-create onboarding checklist for new hires
+          </label>
+        </div>
+
+        <div class="btn-group">
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+          <button type="button" class="btn btn-secondary" onclick="loadSettings()">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let selectedEmployeeIndex = -1;
+    let currentEmployees = [];
+    let allEmployees = [];
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
+      document.getElementById(`${tabName}-tab`).classList.add('active');
+      
+      if (tabName === 'directory') {
+        loadEmployees();
+      } else if (tabName === 'onboarding') {
+        loadEmployeeOptions();
+      } else if (tabName === 'reports') {
+        loadReportData();
+      } else if (tabName === 'settings') {
+        loadSettings();
+      }
+    }
+
+    function loadEmployees() {
+      document.getElementById('employee-list').innerHTML = '<div class="loading">Loading employees...</div>';
+      
+      google.script.run
+        .withSuccessHandler(displayEmployees)
+        .withFailureHandler(handleError)
+        .getAllEmployees();
+    }
+
+    function displayEmployees(result) {
+      if (!result.success) {
+        handleError(result.message);
+        return;
+      }
+
+      allEmployees = result.data;
+      currentEmployees = result.data;
+      
+      updateEmployeeStats();
+      populateDepartmentFilter();
+      renderEmployeeList();
+    }
+
+    function renderEmployeeList() {
+      const listContainer = document.getElementById('employee-list');
+      
+      if (currentEmployees.length === 0) {
+        listContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state-icon">👥</div>
+            <div class="empty-state-text">No employees found</div>
+            <div class="empty-state-subtext">Add your first employee to get started</div>
+          </div>
+        `;
+        return;
+      }
+
+      const headers = allEmployees.length > 0 ? ['Employee ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Department', 'Manager', 'Start Date', 'Employment Status', 'Office Location', 'Emergency Contact Name', 'Emergency Contact Phone', 'Birth Date', 'Address', 'Salary', 'Performance Rating', 'Notes'] : [];
+      
+      listContainer.innerHTML = currentEmployees.map((employee, index) => {
+        const firstName = employee[1] || '';
+        const lastName = employee[2] || '';
+        const jobTitle = employee[5] || '';
+        const department = employee[6] || '';
+        const status = employee[9] || '';
+        const email = employee[3] || '';
+        
+        return `
+          <div class="employee-item" onclick="selectEmployee(${index})">
+            <div class="employee-name">${firstName} ${lastName}</div>
+            <div class="employee-details">
+              ${jobTitle}${department ? ' • ' + department : ''}${status ? ' • ' + status : ''}<br>
+              ${email}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectEmployee(index) {
+      selectedEmployeeIndex = index;
+      
+      document.querySelectorAll('.employee-item').forEach(item => item.classList.remove('selected'));
+      document.querySelectorAll('.employee-item')[index]?.classList.add('selected');
+      
+      document.getElementById('edit-btn').disabled = false;
+      document.getElementById('delete-btn').disabled = false;
+    }
+
+    function updateEmployeeStats() {
+      const total = allEmployees.length;
+      const active = allEmployees.filter(emp => emp[9] === 'Active' || !emp[9]).length;
+      
+      document.getElementById('total-employees').textContent = total;
+      document.getElementById('active-employees').textContent = active;
+      document.getElementById('report-total-employees').textContent = total;
+    }
+
+    function populateDepartmentFilter() {
+      google.script.run
+        .withSuccessHandler(function(departments) {
+          const select = document.getElementById('department-filter');
+          select.innerHTML = '<option value="">All Departments</option>';
+          departments.forEach(dept => {
+            select.innerHTML += `<option value="${dept}">${dept}</option>`;
+          });
+        })
+        .getDepartments();
+    }
+
+    function handleSearch() {
+      const searchTerm = document.getElementById('search-input').value;
+      const departmentFilter = document.getElementById('department-filter').value;
+      const statusFilter = document.getElementById('status-filter').value;
+      
+      currentEmployees = allEmployees.filter(employee => {
+        const matchesSearch = !searchTerm || employee.some(cell => 
+          cell.toString().toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        
+        const matchesDepartment = !departmentFilter || employee[6] === departmentFilter;
+        const matchesStatus = !statusFilter || employee[9] === statusFilter;
+        
+        return matchesSearch && matchesDepartment && matchesStatus;
+      });
+      
+      renderEmployeeList();
+      selectedEmployeeIndex = -1;
+      document.getElementById('edit-btn').disabled = true;
+      document.getElementById('delete-btn').disabled = true;
+    }
+
+    document.getElementById('search-input').addEventListener('input', handleSearch);
+    document.getElementById('department-filter').addEventListener('change', handleSearch);
+    document.getElementById('status-filter').addEventListener('change', handleSearch);
+
+    document.getElementById('employee-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const employeeData = Object.fromEntries(formData.entries());
+      
+      const submitBtn = document.querySelector('#employee-form .btn-primary');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Adding...';
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Employee added successfully!', 'success');
+            document.getElementById('employee-form').reset();
+            loadEmployees();
+          } else {
+            showAlert(result.message, 'error');
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Add Employee';
+        })
+        .withFailureHandler(function(error) {
+          handleError(error);
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Add Employee';
+        })
+        .addEmployee(employeeData);
+    });
+
+    function editSelectedEmployee() {
+      if (selectedEmployeeIndex === -1) return;
+      
+      const employee = currentEmployees[selectedEmployeeIndex];
+      const headers = ['Employee ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Department', 'Manager', 'Start Date', 'Employment Status', 'Office Location', 'Emergency Contact Name', 'Emergency Contact Phone', 'Birth Date', 'Address', 'Salary', 'Performance Rating', 'Notes'];
+      
+      switchTab('add');
+      
+      setTimeout(() => {
+        document.getElementById('firstName').value = employee[1] || '';
+        document.getElementById('lastName').value = employee[2] || '';
+        document.getElementById('email').value = employee[3] || '';
+        document.getElementById('phone').value = employee[4] || '';
+        document.getElementById('jobTitle').value = employee[5] || '';
+        document.getElementById('department').value = employee[6] || '';
+        document.getElementById('manager').value = employee[7] || '';
+        document.getElementById('startDate').value = employee[8] || '';
+        document.getElementById('employmentStatus').value = employee[9] || 'Active';
+        document.getElementById('officeLocation').value = employee[10] || '';
+        document.getElementById('emergencyContactName').value = employee[11] || '';
+        document.getElementById('emergencyContactPhone').value = employee[12] || '';
+        document.getElementById('birthDate').value = employee[13] || '';
+        document.getElementById('address').value = employee[14] || '';
+        document.getElementById('salary').value = employee[15] || '';
+        document.getElementById('notes').value = employee[17] || '';
+        
+        const submitBtn = document.querySelector('#employee-form .btn-primary');
+        submitBtn.textContent = 'Update Employee';
+        
+        document.getElementById('employee-form').onsubmit = function(e) {
+          e.preventDefault();
+          updateEmployee();
+        };
+      }, 100);
+    }
+
+    function updateEmployee() {
+      const formData = new FormData(document.getElementById('employee-form'));
+      const employeeData = Object.fromEntries(formData.entries());
+      
+      const actualRowIndex = allEmployees.findIndex(emp => emp === currentEmployees[selectedEmployeeIndex]);
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Employee updated successfully!', 'success');
+            resetForm();
+            loadEmployees();
+            switchTab('directory');
+          } else {
+            showAlert(result.message, 'error');
+          }
+        })
+        .withFailureHandler(handleError)
+        .updateEmployee(actualRowIndex, employeeData);
+    }
+
+    function deleteSelectedEmployee() {
+      if (selectedEmployeeIndex === -1) return;
+      
+      const employee = currentEmployees[selectedEmployeeIndex];
+      const name = `${employee[1]} ${employee[2]}`;
+      
+      if (!confirm(`Are you sure you want to delete ${name}?`)) return;
+      
+      const actualRowIndex = allEmployees.findIndex(emp => emp === currentEmployees[selectedEmployeeIndex]);
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Employee deleted successfully!', 'success');
+            loadEmployees();
+          } else {
+            showAlert(result.message, 'error');
+          }
+        })
+        .withFailureHandler(handleError)
+        .deleteEmployee(actualRowIndex);
+    }
+
+    function clearForm() {
+      document.getElementById('employee-form').reset();
+      resetForm();
+    }
+
+    function resetForm() {
+      const submitBtn = document.querySelector('#employee-form .btn-primary');
+      submitBtn.textContent = 'Add Employee';
+      
+      document.getElementById('employee-form').onsubmit = function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        const employeeData = Object.fromEntries(formData.entries());
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Adding...';
+        
+        google.script.run
+          .withSuccessHandler(function(result) {
+            if (result.success) {
+              showAlert('Employee added successfully!', 'success');
+              document.getElementById('employee-form').reset();
+              loadEmployees();
+            } else {
+              showAlert(result.message, 'error');
+            }
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Add Employee';
+          })
+          .withFailureHandler(function(error) {
+            handleError(error);
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Add Employee';
+          })
+          .addEmployee(employeeData);
+      };
+    }
+
+    function loadEmployeeOptions() {
+      const select = document.getElementById('onboard-employee');
+      select.innerHTML = '<option value="">Choose an employee...</option>';
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success && result.data.length > 0) {
+            result.data.forEach((employee, index) => {
+              const name = `${employee[1]} ${employee[2]}`;
+              const id = employee[0];
+              select.innerHTML += `<option value="${index}">${name} (${id})</option>`;
+            });
+          }
+        })
+        .getAllEmployees();
+    }
+
+    function createOnboardingChecklist() {
+      const selectElement = document.getElementById('onboard-employee');
+      const selectedIndex = selectElement.value;
+      
+      if (!selectedIndex) {
+        showAlert('Please select an employee first.', 'error');
+        return;
+      }
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success && result.data.length > 0) {
+            const employee = result.data[selectedIndex];
+            const employeeId = employee[0];
+            const employeeName = `${employee[1]} ${employee[2]}`;
+            
+            google.script.run
+              .withSuccessHandler(function(result) {
+                if (result.success) {
+                  showAlert(result.message, 'success');
+                } else {
+                  showAlert(result.message, 'error');
+                }
+              })
+              .withFailureHandler(handleError)
+              .createOnboardingChecklist(employeeId, employeeName);
+          }
+        })
+        .getAllEmployees();
+    }
+
+    function createOffboardingChecklist() {
+      const selectElement = document.getElementById('onboard-employee');
+      const selectedIndex = selectElement.value;
+      
+      if (!selectedIndex) {
+        showAlert('Please select an employee first.', 'error');
+        return;
+      }
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success && result.data.length > 0) {
+            const employee = result.data[selectedIndex];
+            const employeeId = employee[0];
+            const employeeName = `${employee[1]} ${employee[2]}`;
+            
+            google.script.run
+              .withSuccessHandler(function(result) {
+                if (result.success) {
+                  showAlert(result.message, 'success');
+                } else {
+                  showAlert(result.message, 'error');
+                }
+              })
+              .withFailureHandler(handleError)
+              .createOffboardingChecklist(employeeId, employeeName);
+          }
+        })
+        .getAllEmployees();
+    }
+
+    function setupTemplates() {
+      google.script.run
+        .withSuccessHandler(function() {
+          showAlert('Templates setup successfully!', 'success');
+        })
+        .withFailureHandler(handleError)
+        .setupOnboardingTemplates();
+    }
+
+    function viewTemplates() {
+      showAlert('Please check the "Onboarding Checklist" and "Offboarding Checklist" sheets.', 'info');
+    }
+
+    function generateReport() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Generating...';
+      
+      google.script.run
+        .withSuccessHandler(function() {
+          showAlert('HR Report generated successfully! Check the "HR Report" sheet.', 'success');
+          btn.disabled = false;
+          btn.textContent = 'Generate HR Report';
+        })
+        .withFailureHandler(function(error) {
+          handleError(error);
+          btn.disabled = false;
+          btn.textContent = 'Generate HR Report';
+        })
+        .generateHRReport();
+    }
+
+    function exportData() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = 'Exporting...';
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Data exported successfully!', 'success');
+          } else {
+            showAlert(result.message, 'error');
+          }
+          btn.disabled = false;
+          btn.textContent = 'Export Data';
+        })
+        .withFailureHandler(function(error) {
+          handleError(error);
+          btn.disabled = false;
+          btn.textContent = 'Export Data';
+        })
+        .exportEmployeeData();
+    }
+
+    function loadReportData() {
+      document.getElementById('quick-stats').innerHTML = '<div class="loading">Loading statistics...</div>';
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            const data = result.data;
+            const departments = {};
+            const statuses = {};
+            
+            data.forEach(employee => {
+              const dept = employee[6] || 'Unassigned';
+              const status = employee[9] || 'Unknown';
+              
+              departments[dept] = (departments[dept] || 0) + 1;
+              statuses[status] = (statuses[status] || 0) + 1;
+            });
+            
+            let statsHtml = '<h4>Department Breakdown:</h4>';
+            Object.entries(departments).forEach(([dept, count]) => {
+              statsHtml += `<div>${dept}: ${count}</div>`;
+            });
+            
+            statsHtml += '<h4>Status Breakdown:</h4>';
+            Object.entries(statuses).forEach(([status, count]) => {
+              statsHtml += `<div>${status}: ${count}</div>`;
+            });
+            
+            document.getElementById('quick-stats').innerHTML = statsHtml;
+          }
+        })
+        .getAllEmployees();
+    }
+
+    function loadSettings() {
+      google.script.run
+        .withSuccessHandler(function(settings) {
+          document.getElementById('companyName').value = settings.companyName || '';
+          document.getElementById('hrEmail').value = settings.hrEmail || '';
+          document.getElementById('notificationEmail').value = settings.notificationEmail || '';
+          document.getElementById('sendWelcomeEmail').checked = settings.sendWelcomeEmail;
+          document.getElementById('autoCreateOnboarding').checked = settings.autoCreateOnboarding;
+        })
+        .getSettings();
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const formData = new FormData(this);
+      const settings = {
+        companyName: formData.get('companyName'),
+        hrEmail: formData.get('hrEmail'),
+        notificationEmail: formData.get('notificationEmail'),
+        sendWelcomeEmail: formData.has('sendWelcomeEmail'),
+        autoCreateOnboarding: formData.has('autoCreateOnboarding')
+      };
+      
+      google.script.run
+        .withSuccessHandler(function(result) {
+          if (result.success) {
+            showAlert('Settings saved successfully!', 'success');
+          } else {
+            showAlert(result.message, 'error');
+          }
+        })
+        .withFailureHandler(handleError)
+        .saveSettings(settings);
+    });
+
+    function showAlert(message, type) {
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.textContent = message;
+      
+      const container = document.querySelector('.container');
+      container.insertBefore(alertDiv, container.firstChild.nextSibling);
+      
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.parentNode.removeChild(alertDiv);
+        }
+      }, 5000);
+    }
+
+    function handleError(error) {
+      console.error('Error:', error);
+      showAlert('An error occurred: ' + error.toString(), 'error');
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      loadEmployees();
+    });
+  </script>
+</body>
+</html>
