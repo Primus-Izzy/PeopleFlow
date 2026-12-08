@@ -1,0 +1,149 @@
+{
+  "name": "PeopleFlow",
+  "tagline": "Employee directory, onboarding checklists and HR reports in Google Sheets",
+  "shortDescription": "Keep a searchable employee directory in your spreadsheet, create onboarding and offboarding checklists with due dates, and build simple HR reports.",
+  "description": "PeopleFlow turns a Google Sheets spreadsheet into a simple employee directory for small businesses. One click creates an Employee Directory sheet for contact details, job title, department, manager, start date, employment status and, if you want, private details such as emergency contacts, birth date and salary.\n\nAdd, edit, search and filter employees in the sidebar. The directory list only shows contact and job details; private details are loaded only when you edit an employee.\n\nCreate an onboarding checklist for a new hire, or an offboarding checklist for someone who is leaving, in one click. Each checklist is copied from a template you can edit, with due dates counted from the start date or the last working day.\n\nWhen you add an employee with an email address, PeopleFlow sends them a welcome email from your account (you can switch it off in Settings or per employee). It is the only email it sends.\n\nThe Reports tab and the HR Report sheet show headcount by department and employment status, tenure and upcoming start dates, and PeopleFlow can draw the reporting hierarchy from the Manager column as an org chart. Exporting the directory as CSV is a guarded step: you choose the columns, sensitive ones are unticked, and the private file is saved in a folder PeopleFlow creates in your Drive. PeopleFlow only works with the spreadsheet you open it in and calls no external service.",
+  "category": "HR & legal",
+  "features": [
+    "One-click Employee Directory sheet with date formats and a status dropdown",
+    "Add, edit and delete employees from the sidebar, with validation and duplicate email checks",
+    "Search by name, email, job title or department and filter by department and status",
+    "Private details (salary, birth date, address, emergency contact) loaded only when editing",
+    "Onboarding and offboarding checklists copied from editable templates, with due dates",
+    "Welcome email sent to a new employee from your account, with a clear result (switch off in Settings)",
+    "Quick stats and an HR Report sheet: departments, employment status, tenure and upcoming starts",
+    "Org chart from the Manager column, with unresolved managers and reporting cycles listed, and an Org Chart sheet",
+    "Headcount by status and department, hires per year, and exits only when a leaving date is recorded",
+    "Guarded CSV export: choose the columns, sensitive ones off by default, confirmation, private file in a PeopleFlow Exports folder",
+    "Sequential Employee IDs that are never reused",
+    "Setup never overwrites existing data"
+  ],
+  "howToUse": [
+    "Open a spreadsheet and choose Extensions > PeopleFlow > Initialize Employee Directory.",
+    "Choose Extensions > PeopleFlow > Open PeopleFlow and add employees on the Add tab.",
+    "Find, edit or delete employees on the Directory tab.",
+    "On the Onboard tab, create onboarding or offboarding checklists and send welcome emails.",
+    "On the Reports tab, see quick stats and headcount, generate the HR Report sheet, build and write the org chart, or export chosen columns as a private CSV.",
+    "Use Extensions > PeopleFlow > Settings to set your company name, HR contact email and defaults for new employees."
+  ],
+  "scopes": [
+    {
+      "scope": "https://www.googleapis.com/auth/script.container.ui",
+      "why": "Shows the PeopleFlow menu, the sidebar, the Settings dialog and result messages inside Google Sheets."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/drive.file",
+      "why": "Creates the PeopleFlow Exports folder and the CSV files you export in it. It only reaches files PeopleFlow created, not the rest of your Drive."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/script.send_mail",
+      "why": "Sends the welcome email to a new employee from your account. It is the only email PeopleFlow sends, and it cannot read your mail."
+    },
+    {
+      "scope": "https://www.googleapis.com/auth/spreadsheets.currentonly",
+      "why": "Creates and updates the Employee Directory, checklist template, checklist and HR Report sheets in the spreadsheet where the add-on is used, and reads them for the sidebar. It cannot access any other file."
+    }
+  ],
+  "dataUse": [
+    "PeopleFlow reads and writes only the spreadsheet in which you use it.",
+    "Employee details you enter, including any private details such as salary, birth date, address and emergency contacts, are stored in that spreadsheet in your Google account and are visible to everyone the spreadsheet is shared with.",
+    "Settings and the last assigned Employee ID number are stored in the spreadsheet's document properties.",
+    "The only email PeopleFlow sends is the welcome email to a new employee (first name, job title, start date, manager, company name and HR contact), when you add the employee with an email address and the option is on, or when you click Send Welcome Email. It goes through Google's mail service from your account; PeopleFlow cannot read your mail.",
+    "The CSV export copies the columns you choose into a file in a PeopleFlow Exports folder in your Google Drive, set to private; sensitive columns are left out unless you tick them and confirm. The Org Chart and HR Report sheets are written into the same spreadsheet.",
+    "No data goes to any service other than Google: PeopleFlow does not call any external service and does not collect analytics."
+  ],
+  "externalServices": [],
+  "keywords": [
+    "employee directory",
+    "HR",
+    "onboarding checklist",
+    "offboarding",
+    "staff directory",
+    "human resources",
+    "headcount report",
+    "new hire",
+    "small business HR",
+    "Google Sheets add-on"
+  ],
+  "screenshot": {
+    "open": "openSidebar",
+    "sheet": "Employee Directory",
+    "setup": [
+      {
+        "fn": "addEmployee",
+        "args": [
+          {
+            "firstName": "Maria",
+            "lastName": "Garcia (Example)",
+            "email": "maria.garcia@example.com",
+            "phone": "555-0101",
+            "jobTitle": "Operations Manager",
+            "department": "Operations",
+            "startDate": "2019-04-01",
+            "employmentStatus": "Active",
+            "officeLocation": "Head office",
+            "createOnboarding": false,
+            "sendWelcomeEmail": false
+          }
+        ]
+      },
+      {
+        "fn": "addEmployee",
+        "args": [
+          {
+            "firstName": "James",
+            "lastName": "Chen (Example)",
+            "email": "james.chen@example.com",
+            "phone": "555-0102",
+            "jobTitle": "Account Executive",
+            "department": "Sales",
+            "manager": "Maria Garcia (Example)",
+            "startDate": "2022-09-12",
+            "employmentStatus": "Active",
+            "officeLocation": "Head office",
+            "createOnboarding": false,
+            "sendWelcomeEmail": false
+          }
+        ]
+      },
+      {
+        "fn": "addEmployee",
+        "args": [
+          {
+            "firstName": "Priya",
+            "lastName": "Nair (Example)",
+            "email": "priya.nair@example.com",
+            "phone": "555-0103",
+            "jobTitle": "Software Engineer",
+            "department": "Engineering",
+            "manager": "Maria Garcia (Example)",
+            "startDate": "2021-02-15",
+            "employmentStatus": "On Leave",
+            "officeLocation": "Remote",
+            "createOnboarding": false,
+            "sendWelcomeEmail": false
+          }
+        ]
+      },
+      {
+        "fn": "addEmployee",
+        "args": [
+          {
+            "firstName": "Tom",
+            "lastName": "Okafor (Example)",
+            "email": "tom.okafor@example.com",
+            "phone": "555-0104",
+            "jobTitle": "Support Specialist",
+            "department": "Customer Support",
+            "manager": "James Chen (Example)",
+            "startDate": "2024-06-03",
+            "employmentStatus": "Active",
+            "officeLocation": "Branch office",
+            "createOnboarding": false,
+            "sendWelcomeEmail": false
+          }
+        ]
+      }
+    ]
+  }
+}

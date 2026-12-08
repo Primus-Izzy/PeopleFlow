@@ -4,505 +4,8 @@
   <base target="_top">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PeopleFlow - HR Management</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 13px;
-      line-height: 1.4;
-      color: #333;
-      background-color: #f8f9fa;
-    }
-
-    .container {
-      padding: 16px;
-      max-width: 100%;
-    }
-
-    .header {
-      background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%);
-      color: white;
-      padding: 16px;
-      margin: -16px -16px 20px -16px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(26, 115, 232, 0.3);
-    }
-
-    .header h1 {
-      font-size: 18px;
-      font-weight: 500;
-      margin-bottom: 4px;
-    }
-
-    .header p {
-      font-size: 12px;
-      opacity: 0.9;
-    }
-
-    .tabs {
-      display: flex;
-      background-color: #e8f0fe;
-      border-radius: 8px;
-      margin-bottom: 20px;
-      padding: 4px;
-    }
-
-    .tab {
-      flex: 1;
-      padding: 8px 4px;
-      text-align: center;
-      background: none;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 500;
-      color: #5f6368;
-      transition: all 0.2s ease;
-    }
-
-    .tab.active {
-      background-color: #1a73e8;
-      color: white;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-
-    .tab:hover:not(.active) {
-      background-color: #f1f3f4;
-      color: #1a73e8;
-    }
-
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .form-row .form-group {
-      flex: 1;
-      margin-bottom: 0;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 500;
-      color: #3c4043;
-      font-size: 12px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="number"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      font-size: 13px;
-      background-color: white;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: none;
-      border-color: #1a73e8;
-      box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.1);
-    }
-
-    textarea {
-      min-height: 80px;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    .btn {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      min-height: 36px;
-    }
-
-    .btn-primary {
-      background-color: #1a73e8;
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background-color: #1557b0;
-      box-shadow: 0 2px 8px rgba(26, 115, 232, 0.3);
-    }
-
-    .btn-secondary {
-      background-color: #f1f3f4;
-      color: #3c4043;
-    }
-
-    .btn-secondary:hover {
-      background-color: #e8eaed;
-    }
-
-    .btn-danger {
-      background-color: #ea4335;
-      color: white;
-    }
-
-    .btn-danger:hover {
-      background-color: #d33b2c;
-    }
-
-    .btn-success {
-      background-color: #34a853;
-      color: white;
-    }
-
-    .btn-success:hover {
-      background-color: #2d9441;
-    }
-
-    .btn:disabled {
-      background-color: #f1f3f4;
-      color: #9aa0a6;
-      cursor: not-allowed;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .btn-group .btn {
-      flex: 1;
-    }
-
-    .search-box {
-      position: relative;
-      margin-bottom: 16px;
-    }
-
-    .search-box input {
-      padding-left: 36px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: #5f6368;
-      font-size: 16px;
-    }
-
-    .employee-list {
-      max-height: 400px;
-      overflow-y: auto;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      background-color: white;
-    }
-
-    .employee-item {
-      padding: 12px;
-      border-bottom: 1px solid #f1f3f4;
-      cursor: pointer;
-      transition: background-color 0.2s ease;
-    }
-
-    .employee-item:last-child {
-      border-bottom: none;
-    }
-
-    .employee-item:hover {
-      background-color: #f8f9fa;
-    }
-
-    .employee-item.selected {
-      background-color: #e8f0fe;
-      border-left: 4px solid #1a73e8;
-    }
-
-    .employee-name {
-      font-weight: 500;
-      color: #1a73e8;
-      margin-bottom: 2px;
-    }
-
-    .employee-details {
-      font-size: 11px;
-      color: #5f6368;
-    }
-
-    .filter-section {
-      background-color: white;
-      padding: 12px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .filter-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .stats-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background-color: white;
-      padding: 16px;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      text-align: center;
-    }
-
-    .stat-number {
-      font-size: 24px;
-      font-weight: 600;
-      color: #1a73e8;
-      margin-bottom: 4px;
-    }
-
-    .stat-label {
-      font-size: 11px;
-      color: #5f6368;
-      text-transform: uppercase;
-      font-weight: 500;
-    }
-
-    .panel {
-      background-color: white;
-      padding: 12px;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-      font-size: 12px;
-      margin-top: 12px;
-    }
-
-    .panel h5 {
-      font-size: 12px;
-      font-weight: 600;
-      color: #3c4043;
-      margin: 10px 0 4px;
-    }
-
-    .panel h5:first-child {
-      margin-top: 0;
-    }
-
-    .panel-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 0;
-    }
-
-    .panel-note {
-      font-size: 11px;
-      color: #5f6368;
-      margin-top: 8px;
-      line-height: 1.5;
-    }
-
-    .org-tree {
-      margin-top: 12px;
-      max-height: 320px;
-      overflow: auto;
-      background-color: white;
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      padding: 6px;
-    }
-
-    .org-node {
-      padding: 5px 6px;
-      border-left: 2px solid #e8f0fe;
-      margin-bottom: 2px;
-    }
-
-    .org-node.org-flagged {
-      border-left-color: #ea4335;
-      background-color: #fdf1f0;
-    }
-
-    .org-node-name {
-      font-weight: 500;
-      color: #1a73e8;
-      font-size: 12px;
-    }
-
-    .org-node-meta {
-      font-size: 11px;
-      color: #5f6368;
-    }
-
-    .org-node-issue {
-      font-size: 11px;
-      color: #b31412;
-      margin-top: 2px;
-    }
-
-    .org-section-title {
-      font-size: 12px;
-      font-weight: 600;
-      color: #3c4043;
-      margin: 10px 4px 4px;
-    }
-
-    .org-section-title:first-child {
-      margin-top: 0;
-    }
-
-    .loading {
-      text-align: center;
-      padding: 20px;
-      color: #5f6368;
-    }
-
-    .loading::after {
-      content: "";
-      display: inline-block;
-      width: 20px;
-      height: 20px;
-      border: 2px solid #f3f3f3;
-      border-top: 2px solid #1a73e8;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin-left: 10px;
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .alert {
-      padding: 12px;
-      border-radius: 6px;
-      margin-bottom: 16px;
-      font-size: 12px;
-    }
-
-    .alert-success {
-      background-color: #e8f5e8;
-      color: #137333;
-      border: 1px solid #c4e7c4;
-    }
-
-    .alert-error {
-      background-color: #fce8e6;
-      color: #d93025;
-      border: 1px solid #f8bbb6;
-    }
-
-    .alert-info {
-      background-color: #e8f0fe;
-      color: #1a73e8;
-      border: 1px solid #aecbfa;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: #5f6368;
-    }
-
-    .empty-state-icon {
-      font-size: 48px;
-      margin-bottom: 12px;
-      opacity: 0.5;
-    }
-
-    .empty-state-text {
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-
-    .empty-state-subtext {
-      font-size: 12px;
-      opacity: 0.8;
-    }
-
-    .action-buttons {
-      position: sticky;
-      bottom: 0;
-      background-color: #f8f9fa;
-      padding: 12px 0;
-      margin: 16px -16px -16px -16px;
-      border-top: 1px solid #dadce0;
-    }
-
-    .action-buttons .btn-group {
-      margin: 0 16px;
-    }
-
-    @media (max-width: 320px) {
-      .tabs {
-        flex-wrap: wrap;
-      }
-      
-      .tab {
-        flex-basis: 33.333%;
-        font-size: 11px;
-      }
-      
-      .form-row {
-        flex-direction: column;
-      }
-      
-      .stats-container {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+  <title>PeopleFlow</title>
+  <?!= include('Styles'); ?>
 </head>
 <body>
   <div class="container">
@@ -511,42 +14,47 @@
       <p>Employee Management System</p>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('directory')">Directory</button>
-      <button class="tab" onclick="switchTab('add')">Add</button>
-      <button class="tab" onclick="switchTab('onboarding')">Onboard</button>
-      <button class="tab" onclick="switchTab('reports')">Reports</button>
-      <button class="tab" onclick="switchTab('settings')">Settings</button>
+    <div id="message-area" class="message-area" role="status" aria-live="polite"></div>
+
+    <div id="setup-card" class="card" style="display: none;">
+      <h4>Set up the Employee Directory</h4>
+      <p>PeopleFlow keeps your employees in a sheet called <strong>Employee Directory</strong> in this spreadsheet.
+        Setup creates it with the right columns; an existing sheet is never overwritten.</p>
+      <button type="button" class="btn btn-primary" id="setup-button" onclick="runSetup()">Set up Employee Directory</button>
     </div>
 
-    <!-- Employee Directory Tab -->
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="directory" onclick="switchTab('directory')">Directory</button>
+      <button type="button" class="tab" data-tab="add" onclick="switchTab('add')">Add</button>
+      <button type="button" class="tab" data-tab="onboarding" onclick="switchTab('onboarding')">Onboard</button>
+      <button type="button" class="tab" data-tab="reports" onclick="switchTab('reports')">Reports</button>
+    </div>
+
+    <!-- Directory Tab -->
     <div id="directory-tab" class="tab-content active">
       <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="search-input" placeholder="Search employees by name, department, or role...">
+        <input type="search" id="search-input" placeholder="Search name, email, job title, department..." oninput="renderEmployeeList()">
       </div>
-
-      <div class="filter-section">
-        <div class="filter-row">
-          <select id="department-filter" aria-label="Filter by department">
-            <option value="">All Departments</option>
-          </select>
-          <select id="status-filter" aria-label="Filter by status">
-            <option value="">All Status</option>
-            <option value="Active">Active</option>
-            <option value="Inactive">Inactive</option>
-            <option value="On Leave">On Leave</option>
-          </select>
-        </div>
+      <div class="filter-row">
+        <select id="department-filter" aria-label="Filter by department" onchange="renderEmployeeList()">
+          <option value="">All departments</option>
+        </select>
+        <select id="status-filter" aria-label="Filter by status" onchange="renderEmployeeList()">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+          <option value="On Leave">On Leave</option>
+          <option value="Terminated">Terminated</option>
+        </select>
       </div>
 
       <div class="stats-container">
         <div class="stat-card">
-          <div class="stat-number" id="total-employees">0</div>
-          <div class="stat-label">Total Employees</div>
+          <div class="stat-number" id="total-employees">–</div>
+          <div class="stat-label">Total</div>
         </div>
         <div class="stat-card">
-          <div class="stat-number" id="active-employees">0</div>
+          <div class="stat-number" id="active-employees">–</div>
           <div class="stat-label">Active</div>
         </div>
       </div>
@@ -554,685 +62,725 @@
       <div class="employee-list" id="employee-list">
         <div class="loading">Loading employees...</div>
       </div>
+      <div id="directory-notes"></div>
 
-      <div class="action-buttons">
-        <div class="btn-group">
-          <button class="btn btn-secondary" onclick="editSelectedEmployee()" id="edit-btn" disabled>Edit</button>
-          <button class="btn btn-danger" onclick="deleteSelectedEmployee()" id="delete-btn" disabled>Delete</button>
-        </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-secondary" id="edit-btn" onclick="editSelectedEmployee()" disabled>Edit</button>
+        <button type="button" class="btn btn-danger" id="delete-btn" onclick="deleteSelectedEmployee()" disabled>Delete</button>
       </div>
     </div>
 
-    <!-- Add Employee Tab -->
+    <!-- Add / Edit Tab -->
     <div id="add-tab" class="tab-content">
-      <form id="employee-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="firstName">First Name *</label>
-            <input type="text" id="firstName" name="firstName" required>
-          </div>
-          <div class="form-group">
-            <label for="lastName">Last Name *</label>
-            <input type="text" id="lastName" name="lastName" required>
-          </div>
-        </div>
+      <div class="card" style="padding-bottom: 4px;">
+        <h4 id="form-title">Add Employee</h4>
+        <form id="employee-form">
+          <fieldset>
+            <legend>Contact</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First Name *</label>
+                <input type="text" id="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name *</label>
+                <input type="text" id="lastName" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone">
+            </div>
+          </fieldset>
 
-        <div class="form-group">
-          <label for="email">Email Address *</label>
-          <input type="email" id="email" name="email" required>
-        </div>
+          <fieldset>
+            <legend>Job</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="jobTitle">Job Title</label>
+                <input type="text" id="jobTitle">
+              </div>
+              <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" list="department-options">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="manager">Manager</label>
+                <input type="text" id="manager" list="manager-options">
+              </div>
+              <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="employmentStatus">Employment Status</label>
+                <select id="employmentStatus">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                  <option value="On Leave">On Leave</option>
+                  <option value="Terminated">Terminated</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="officeLocation">Office Location</label>
+                <input type="text" id="officeLocation">
+              </div>
+            </div>
+          </fieldset>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="phone">Phone Number</label>
-            <input type="tel" id="phone" name="phone">
-          </div>
-          <div class="form-group">
-            <label for="startDate">Start Date</label>
-            <input type="date" id="startDate" name="startDate">
-          </div>
-        </div>
+          <fieldset>
+            <legend>Private details</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="emergencyContactName">Emergency Contact Name</label>
+                <input type="text" id="emergencyContactName">
+              </div>
+              <div class="form-group">
+                <label for="emergencyContactPhone">Emergency Contact Phone</label>
+                <input type="tel" id="emergencyContactPhone">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="birthDate">Birth Date</label>
+                <input type="date" id="birthDate">
+              </div>
+              <div class="form-group">
+                <label for="salary">Salary</label>
+                <input type="number" id="salary" min="0" step="0.01">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="performanceRating">Performance Rating</label>
+              <input type="text" id="performanceRating" placeholder="e.g. 4 / Exceeds expectations">
+            </div>
+            <div class="form-group">
+              <label for="notes">Notes</label>
+              <textarea id="notes" rows="2"></textarea>
+            </div>
+            <div class="hint" style="margin: -6px 0 10px;">Everyone who can open this spreadsheet can see these details.</div>
+          </fieldset>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="jobTitle">Job Title</label>
-            <input type="text" id="jobTitle" name="jobTitle">
+          <div id="add-options">
+            <label class="checkbox"><input type="checkbox" id="createOnboarding"> Create an onboarding checklist</label>
+            <label class="checkbox" style="margin-top: 6px;"><input type="checkbox" id="sendWelcomeEmail"> Send a welcome email (needs an email address)</label>
           </div>
-          <div class="form-group">
-            <label for="department">Department</label>
-            <input type="text" id="department" name="department">
-          </div>
-        </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="manager">Manager</label>
-            <input type="text" id="manager" name="manager">
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="save-employee-btn">Add Employee</button>
+            <button type="button" class="btn btn-secondary" id="clear-form-btn" onclick="clearForm()">Clear Form</button>
           </div>
-          <div class="form-group">
-            <label for="employmentStatus">Employment Status</label>
-            <select id="employmentStatus" name="employmentStatus">
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-              <option value="On Leave">On Leave</option>
-              <option value="Terminated">Terminated</option>
-            </select>
+        </form>
+        <datalist id="department-options"></datalist>
+        <datalist id="manager-options"></datalist>
+      </div>
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="officeLocation">Office Location</label>
-          <input type="text" id="officeLocation" name="officeLocation">
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="emergencyContactName">Emergency Contact Name</label>
-            <input type="text" id="emergencyContactName" name="emergencyContactName">
-          </div>
-          <div class="form-group">
-            <label for="emergencyContactPhone">Emergency Contact Phone</label>
-            <input type="tel" id="emergencyContactPhone" name="emergencyContactPhone">
-          </div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label for="birthDate">Birth Date</label>
-            <input type="date" id="birthDate" name="birthDate">
-          </div>
-          <div class="form-group">
-            <label for="salary">Salary</label>
-            <input type="number" id="salary" name="salary" step="0.01">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="address">Address</label>
-          <textarea id="address" name="address" rows="2"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="notes">Notes</label>
-          <textarea id="notes" name="notes" rows="3"></textarea>
-        </div>
-
-        <div class="btn-group">
-          <button type="submit" class="btn btn-primary">Add Employee</button>
-          <button type="button" class="btn btn-secondary" onclick="clearForm()">Clear Form</button>
-        </div>
-      </form>
-    </div>
 
     <!-- Onboarding Tab -->
     <div id="onboarding-tab" class="tab-content">
       <div class="form-group">
-        <label for="onboard-employee">Select Employee</label>
+        <label for="onboard-employee">Employee</label>
         <select id="onboard-employee">
           <option value="">Choose an employee...</option>
         </select>
       </div>
 
-      <div class="btn-group">
-        <button class="btn btn-success" onclick="createOnboardingChecklist()">Create Onboarding Checklist</button>
-        <button class="btn btn-danger" onclick="createOffboardingChecklist()">Create Offboarding Checklist</button>
+      <div class="card">
+        <h4>Onboarding</h4>
+        <p class="hint">Copies the Onboarding Checklist template into a new sheet for this employee. Due dates count from their start date.</p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-success" id="onboarding-btn" onclick="createOnboarding()">Create Onboarding Checklist</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" id="welcome-btn" onclick="sendWelcomeEmail()">Send Welcome Email</button>
+        </div>
       </div>
 
-      <div class="form-group" style="margin-top: 20px;">
-        <label>Template Management</label>
+      <div class="card">
+        <h4>Offboarding</h4>
+        <div class="form-group">
+          <label for="last-day">Last working day</label>
+          <input type="date" id="last-day">
+          <div class="hint">Optional. Due dates count from this day.</div>
+        </div>
         <div class="btn-group">
-          <button class="btn btn-secondary" onclick="setupTemplates()">Setup Templates</button>
-          <button class="btn btn-secondary" onclick="viewTemplates()">View Templates</button>
+          <button type="button" class="btn btn-danger" id="offboarding-btn" onclick="createOffboarding()">Create Offboarding Checklist</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Templates</h4>
+        <p class="hint">Edit the template sheets to change the tasks every new checklist gets.</p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" onclick="setupTemplates()">Set Up Templates</button>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-secondary" onclick="openOnboardingTemplate()">Onboarding Template</button>
+          <button type="button" class="btn btn-secondary" onclick="openOffboardingTemplate()">Offboarding Template</button>
         </div>
       </div>
     </div>
 
     <!-- Reports Tab -->
     <div id="reports-tab" class="tab-content">
-      <div class="stats-container" style="grid-template-columns: 1fr;">
+      <div class="stats-container">
         <div class="stat-card">
-          <div class="stat-number" id="report-total-employees">0</div>
-          <div class="stat-label">Total Employees</div>
+          <div class="stat-number" id="report-total">–</div>
+          <div class="stat-label">Employees</div>
         </div>
+        <div class="stat-card">
+          <div class="stat-number" id="report-current">–</div>
+          <div class="stat-label">Current</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Quick Stats</h4>
+        <div id="quick-stats"><div class="loading">Loading statistics...</div></div>
       </div>
 
       <div class="btn-group">
-        <button class="btn btn-primary" onclick="generateReport()">Generate HR Report</button>
-        <button class="btn btn-secondary" onclick="startExport()">Export Data</button>
+        <button type="button" class="btn btn-primary" id="report-btn" onclick="generateReport()">Generate HR Report</button>
+        <button type="button" class="btn btn-secondary" id="export-btn" onclick="startExport()">Export CSV</button>
       </div>
 
-      <div id="export-options" class="form-group" style="display: none; margin-top: 16px; background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-        <label id="export-options-label">Choose the columns to export</label>
-        <p id="export-warning" style="font-size: 12px; color: #b31412; margin: 4px 0 10px;"></p>
+      <div id="export-options" class="card" style="display: none;">
+        <h4 id="export-options-label">Choose the columns to export</h4>
+        <p id="export-warning" class="hint"></p>
         <div id="export-column-list" role="group" aria-labelledby="export-options-label"></div>
-        <div class="btn-group" style="margin-top: 12px;">
-          <button class="btn btn-primary" onclick="confirmExport()">Export Selected Columns</button>
-          <button class="btn btn-secondary" onclick="cancelExport()">Cancel</button>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-top: 20px;">
-        <label>Quick Stats</label>
-        <div id="quick-stats" style="background: white; padding: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
-          <div class="loading">Loading statistics...</div>
-        </div>
-      </div>
-
-      <div class="form-group" style="margin-top: 20px;">
-        <label>Org Chart</label>
         <div class="btn-group">
-          <button class="btn btn-primary" onclick="loadOrgChart()">Build Org Chart</button>
-          <button class="btn btn-secondary" onclick="writeOrgChart()">Write to Sheet</button>
+          <button type="button" class="btn btn-primary" id="export-confirm-btn" onclick="confirmExport()">Export Selected Columns</button>
+          <button type="button" class="btn btn-secondary" onclick="cancelExport()">Cancel</button>
         </div>
-        <div id="org-summary" class="panel">The reporting hierarchy is read from the Manager column of the Employee Directory.</div>
+      </div>
+
+      <div class="card">
+        <h4>Org Chart</h4>
+        <p class="hint">The reporting hierarchy is read from the Manager column of the Employee Directory (a manager can be written as a name, an Employee ID or an email address).</p>
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary" id="org-build-btn" onclick="loadOrgChart()">Build Org Chart</button>
+          <button type="button" class="btn btn-secondary" id="org-write-btn" onclick="writeOrgChart()">Write to Sheet</button>
+        </div>
+        <div id="org-summary" class="panel"></div>
         <div id="org-tree" class="org-tree" style="display: none;"></div>
       </div>
 
-      <div class="form-group" style="margin-top: 20px;">
-        <label>Headcount</label>
-        <div id="headcount-panel" class="panel">
-          <div class="loading">Loading headcount...</div>
-        </div>
+      <div class="card">
+        <h4>Headcount</h4>
+        <div id="headcount-panel" class="panel"><div class="loading">Loading headcount...</div></div>
       </div>
     </div>
 
-    <!-- Settings Tab -->
-    <div id="settings-tab" class="tab-content">
-      <form id="settings-form">
-        <div class="form-group">
-          <label for="companyName">Company Name</label>
-          <input type="text" id="companyName" name="companyName">
-        </div>
-
-        <div class="form-group">
-          <label for="hrEmail">HR Email</label>
-          <input type="email" id="hrEmail" name="hrEmail">
-        </div>
-
-        <div class="form-group">
-          <label for="notificationEmail">Notification Email</label>
-          <input type="email" id="notificationEmail" name="notificationEmail">
-        </div>
-
-        <div class="form-group">
-          <label>
-            <input type="checkbox" id="sendWelcomeEmail" name="sendWelcomeEmail">
-            Send welcome email to new employees
-          </label>
-        </div>
-
-        <div class="form-group">
-          <label>
-            <input type="checkbox" id="autoCreateOnboarding" name="autoCreateOnboarding">
-            Auto-create onboarding checklist for new hires
-          </label>
-        </div>
-
-        <div class="btn-group">
-          <button type="submit" class="btn btn-primary">Save Settings</button>
-          <button type="button" class="btn btn-secondary" onclick="loadSettings()">Reset</button>
-        </div>
-      </form>
+    <div class="footer">
+      <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="openSettingsDialog()">⚙ Settings</button>
     </div>
   </div>
 
   <script>
-    let selectedEmployeeIndex = -1;
-    let currentEmployees = [];
-    let allEmployees = [];
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const STATUS_CLASSES = { 'Active': 'status-active', 'On Leave': 'status-leave', 'Terminated': 'status-terminated' };
+    const FORM_FIELDS = ['firstName', 'lastName', 'email', 'phone', 'jobTitle', 'department', 'manager', 'startDate',
+      'employmentStatus', 'officeLocation', 'emergencyContactName', 'emergencyContactPhone', 'birthDate', 'address',
+      'salary', 'performanceRating', 'notes'];
 
-    function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+    const state = {
+      tab: 'directory',
+      employees: [],
+      settings: null,
+      selectedId: null,
+      editingId: null,
+      messageTimer: null
+    };
+
+    // ----- helpers -----
+
+    function escapeHtml(value) {
+      return String(value === null || value === undefined ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDay(key) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key || '');
+      if (!match) return key || '';
+      return MONTHS[Number(match[2]) - 1] + ' ' + Number(match[3]) + ', ' + match[1];
+    }
+
+    function fieldValue(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function setField(id, value) {
+      document.getElementById(id).value = value === null || value === undefined ? '' : value;
+    }
+
+    /** Selects a value, adding it as an option first when the sheet holds a value that is not listed. */
+    function setSelect(id, value) {
+      const select = document.getElementById(id);
+      if (value && !Array.prototype.some.call(select.options, function(option) { return option.value === value; })) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value;
+        select.appendChild(option);
+      }
+      select.value = value || select.options[0].value;
+    }
+
+    function setBusy(button, busy, text) {
+      if (!button) return;
+      if (busy) {
+        button.dataset.label = button.textContent;
+        button.textContent = text;
+        button.disabled = true;
+      } else {
+        button.textContent = button.dataset.label || button.textContent;
+        button.disabled = false;
+      }
+    }
+
+    function showMessage(text, type) {
+      const area = document.getElementById('message-area');
+      clearTimeout(state.messageTimer);
+      area.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'alert alert-' + type;
+      const span = document.createElement('span');
+      span.textContent = text;
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'alert-close';
+      close.setAttribute('aria-label', 'Dismiss message');
+      close.textContent = '×';
+      close.addEventListener('click', clearMessage);
+      box.appendChild(span);
+      box.appendChild(close);
+      area.appendChild(box);
+      if (type === 'success') state.messageTimer = setTimeout(clearMessage, 6000);
+    }
+
+    function clearMessage() {
+      document.getElementById('message-area').innerHTML = '';
+    }
+
+    function errorText(error) {
+      return (error && error.message) || String(error);
+    }
+
+    /** Every server call goes through here, so every call has a failure handler that shows the error. */
+    function callServer(functionName, args, onSuccess, onFailure) {
+      google.script.run
+        .withSuccessHandler(onSuccess)
+        .withFailureHandler(function(error) {
+          if (onFailure) onFailure(error);
+          showMessage('Error: ' + errorText(error), 'error');
+        })[functionName](...args);
+    }
+
+    /** True when the call worked; otherwise shows the setup card or the error message. */
+    function handleResult(result) {
+      if (!result) {
+        showMessage('No response from the server. Please try again.', 'error');
+        return false;
+      }
+      if (result.notSetUp) {
+        document.getElementById('setup-card').style.display = 'block';
+        return false;
+      }
+      if (!result.success) {
+        showMessage(result.message || 'Something went wrong. Please try again.', 'error');
+        return false;
+      }
+      document.getElementById('setup-card').style.display = 'none';
+      return true;
+    }
+
+    function selectedEmployee(id) {
+      return state.employees.find(function(employee) { return employee.employeeId === id; });
+    }
+
+    // ----- tabs and setup -----
 
     function switchTab(tabName) {
-      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-      
-      document.querySelector(`[onclick="switchTab('${tabName}')"]`).classList.add('active');
-      document.getElementById(`${tabName}-tab`).classList.add('active');
-      
-      if (tabName === 'directory') {
+      state.tab = tabName;
+      document.querySelectorAll('.tab').forEach(function(tab) {
+        tab.classList.toggle('active', tab.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.tab-content').forEach(function(panel) {
+        panel.classList.toggle('active', panel.id === tabName + '-tab');
+      });
+      if (tabName === 'reports') {
+        loadStats();
+        loadHeadcount();
+      } else {
         loadEmployees();
-      } else if (tabName === 'onboarding') {
-        loadEmployeeOptions();
-      } else if (tabName === 'reports') {
-        loadReportData();
-      } else if (tabName === 'settings') {
-        loadSettings();
       }
     }
+
+    function runSetup() {
+      const button = document.getElementById('setup-button');
+      setBusy(button, true, 'Setting up...');
+      callServer('setupEmployeeDirectory', [], function(result) {
+        setBusy(button, false);
+        if (!handleResult(result)) return;
+        showMessage(result.message, 'success');
+        if (state.tab === 'reports') loadStats();
+        else loadEmployees();
+      }, function() {
+        setBusy(button, false);
+      });
+    }
+
+    // ----- directory -----
 
     function loadEmployees() {
-      document.getElementById('employee-list').innerHTML = '<div class="loading">Loading employees...</div>';
-      
-      google.script.run
-        .withSuccessHandler(displayEmployees)
-        .withFailureHandler(handleError)
-        .getAllEmployees();
+      if (!state.employees.length) document.getElementById('employee-list').innerHTML = '<div class="loading">Loading employees...</div>';
+      callServer('getEmployees', [], renderDirectory, function() {
+        document.getElementById('employee-list').innerHTML = '<div class="empty-state"><div class="empty-state-subtext">Could not load the directory.</div></div>';
+      });
     }
 
-    function displayEmployees(result) {
-      if (!result.success) {
-        handleError(result.message);
+    function renderDirectory(result) {
+      if (!handleResult(result)) {
+        document.getElementById('employee-list').innerHTML = '<div class="empty-state"><div class="empty-state-subtext">' +
+          escapeHtml(result && result.notSetUp ? 'Set up the Employee Directory to start.' : 'Could not load the directory.') + '</div></div>';
         return;
       }
-
-      allEmployees = result.data;
-      currentEmployees = result.data;
-      
-      updateEmployeeStats();
-      populateDepartmentFilter();
+      state.employees = result.employees.slice().sort(function(a, b) {
+        return (a.lastName + ' ' + a.firstName).localeCompare(b.lastName + ' ' + b.firstName);
+      });
+      const firstLoad = !state.settings;
+      state.settings = result.settings;
+      if (firstLoad && !state.editingId) applyAddDefaults();
+      document.getElementById('total-employees').textContent = result.stats.total;
+      document.getElementById('active-employees').textContent = result.stats.active;
+      fillOptions('department-filter', result.departments, 'All departments');
+      fillDatalist('department-options', result.departments);
+      fillDatalist('manager-options', result.managers);
+      fillOnboardSelect();
       renderEmployeeList();
-    }
-
-    function renderEmployeeList() {
-      const listContainer = document.getElementById('employee-list');
-      
-      if (currentEmployees.length === 0) {
-        listContainer.innerHTML = `
-          <div class="empty-state">
-            <div class="empty-state-icon">👥</div>
-            <div class="empty-state-text">No employees found</div>
-            <div class="empty-state-subtext">Add your first employee to get started</div>
-          </div>
-        `;
-        return;
+      const notes = [];
+      if (result.missingIds) {
+        notes.push(result.missingIds + ' row' + (result.missingIds === 1 ? '' : 's') + ' in the Employee Directory ' +
+          (result.missingIds === 1 ? 'has' : 'have') + ' no Employee ID and ' + (result.missingIds === 1 ? 'is' : 'are') +
+          ' not shown. Choose Extensions > PeopleFlow > Initialize Employee Directory to give them IDs.');
       }
-
-      const headers = allEmployees.length > 0 ? ['Employee ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Department', 'Manager', 'Start Date', 'Employment Status', 'Office Location', 'Emergency Contact Name', 'Emergency Contact Phone', 'Birth Date', 'Address', 'Salary', 'Performance Rating', 'Notes'] : [];
-      
-      listContainer.innerHTML = currentEmployees.map((employee, index) => {
-        const firstName = employee[1] || '';
-        const lastName = employee[2] || '';
-        const jobTitle = employee[5] || '';
-        const department = employee[6] || '';
-        const status = employee[9] || '';
-        const email = employee[3] || '';
-        
-        return `
-          <div class="employee-item" onclick="selectEmployee(${index})">
-            <div class="employee-name">${escapeHtml(firstName)} ${escapeHtml(lastName)}</div>
-            <div class="employee-details">
-              ${escapeHtml(jobTitle)}${department ? ' • ' + escapeHtml(department) : ''}${status ? ' • ' + escapeHtml(status) : ''}<br>
-              ${escapeHtml(email)}
-            </div>
-          </div>
-        `;
+      if (result.duplicateIds.length) {
+        notes.push('These Employee IDs are used by more than one row: ' + result.duplicateIds.join(', ') +
+          '. PeopleFlow uses the first row of each; give every row its own ID in the sheet.');
+      }
+      document.getElementById('directory-notes').innerHTML = notes.map(function(note) {
+        return '<div class="warning-text">' + escapeHtml(note) + '</div>';
       }).join('');
     }
 
-    function selectEmployee(index) {
-      selectedEmployeeIndex = index;
-      
-      document.querySelectorAll('.employee-item').forEach(item => item.classList.remove('selected'));
-      document.querySelectorAll('.employee-item')[index]?.classList.add('selected');
-      
-      document.getElementById('edit-btn').disabled = false;
-      document.getElementById('delete-btn').disabled = false;
+    function fillOptions(id, values, allLabel) {
+      const select = document.getElementById(id);
+      const current = select.value;
+      select.innerHTML = '<option value="">' + escapeHtml(allLabel) + '</option>' + values.map(function(value) {
+        return '<option value="' + escapeHtml(value) + '">' + escapeHtml(value) + '</option>';
+      }).join('');
+      if (values.indexOf(current) >= 0) select.value = current;
     }
 
-    function updateEmployeeStats() {
-      const total = allEmployees.length;
-      const active = allEmployees.filter(emp => emp[9] === 'Active' || !emp[9]).length;
-      
-      document.getElementById('total-employees').textContent = total;
-      document.getElementById('active-employees').textContent = active;
-      document.getElementById('report-total-employees').textContent = total;
+    function fillDatalist(id, values) {
+      document.getElementById(id).innerHTML = values.map(function(value) {
+        return '<option value="' + escapeHtml(value) + '"></option>';
+      }).join('');
     }
 
-    function populateDepartmentFilter() {
-      google.script.run
-        .withSuccessHandler(function(departments) {
-          const select = document.getElementById('department-filter');
-          select.innerHTML = '<option value="">All Departments</option>';
-          departments.forEach(dept => {
-            select.innerHTML += `<option value="${escapeHtml(dept)}">${escapeHtml(dept)}</option>`;
-          });
-        })
-        .getDepartments();
-    }
-
-    function handleSearch() {
-      const searchTerm = document.getElementById('search-input').value;
-      const departmentFilter = document.getElementById('department-filter').value;
-      const statusFilter = document.getElementById('status-filter').value;
-      
-      currentEmployees = allEmployees.filter(employee => {
-        const matchesSearch = !searchTerm || employee.some(cell => 
-          cell.toString().toLowerCase().includes(searchTerm.toLowerCase())
-        );
-        
-        const matchesDepartment = !departmentFilter || employee[6] === departmentFilter;
-        const matchesStatus = !statusFilter || employee[9] === statusFilter;
-        
-        return matchesSearch && matchesDepartment && matchesStatus;
+    function renderEmployeeList() {
+      const term = fieldValue('search-input').toLowerCase();
+      const department = document.getElementById('department-filter').value;
+      const status = document.getElementById('status-filter').value;
+      const visible = state.employees.filter(function(employee) {
+        const text = [employee.name, employee.email, employee.phone, employee.jobTitle, employee.department, employee.manager,
+          employee.officeLocation, employee.employeeId].join(' ').toLowerCase();
+        return (!term || text.indexOf(term) >= 0) &&
+          (!department || employee.department === department) &&
+          (!status || employee.status === status);
       });
-      
-      renderEmployeeList();
-      selectedEmployeeIndex = -1;
-      document.getElementById('edit-btn').disabled = true;
-      document.getElementById('delete-btn').disabled = true;
+      if (!visible.some(function(employee) { return employee.employeeId === state.selectedId; })) state.selectedId = null;
+      const list = document.getElementById('employee-list');
+      if (!visible.length) {
+        list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div>' +
+          '<div class="empty-state-text">' + (state.employees.length ? 'No employees match' : 'No employees yet') + '</div>' +
+          '<div class="empty-state-subtext">' + (state.employees.length ? 'Change the search or the filters.' : 'Add your first employee on the Add tab.') + '</div></div>';
+      } else {
+        list.innerHTML = visible.map(function(employee) {
+          const job = [employee.jobTitle, employee.department].filter(function(part) { return part; }).join(' • ');
+          const contact = [employee.email, employee.phone].filter(function(part) { return part; }).join(' • ');
+          return '<div class="employee-item' + (employee.employeeId === state.selectedId ? ' selected' : '') + '" data-id="' +
+            escapeHtml(employee.employeeId) + '" onclick="selectEmployee(this)">' +
+            '<div class="employee-name">' + escapeHtml(employee.name) + '<span class="status-badge ' + (STATUS_CLASSES[employee.status] || '') + '">' +
+            escapeHtml(employee.status) + '</span></div>' +
+            '<div class="employee-details">' + escapeHtml(job || 'No job title') + (contact ? '<br>' + escapeHtml(contact) : '') + '</div></div>';
+        }).join('');
+      }
+      updateSelectionButtons();
     }
 
-    document.getElementById('search-input').addEventListener('input', handleSearch);
-    document.getElementById('department-filter').addEventListener('change', handleSearch);
-    document.getElementById('status-filter').addEventListener('change', handleSearch);
+    function selectEmployee(item) {
+      state.selectedId = item.dataset.id;
+      document.querySelectorAll('.employee-item').forEach(function(element) {
+        element.classList.toggle('selected', element === item);
+      });
+      updateSelectionButtons();
+    }
 
-    document.getElementById('employee-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const formData = new FormData(this);
-      const employeeData = Object.fromEntries(formData.entries());
-      
-      const submitBtn = document.querySelector('#employee-form .btn-primary');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Adding...';
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success) {
-            showAlert('Employee added successfully!', 'success');
-            document.getElementById('employee-form').reset();
-            loadEmployees();
-          } else {
-            showAlert(result.message, 'error');
-          }
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Add Employee';
-        })
-        .withFailureHandler(function(error) {
-          handleError(error);
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Add Employee';
-        })
-        .addEmployee(employeeData);
-    });
+    function updateSelectionButtons() {
+      document.getElementById('edit-btn').disabled = !state.selectedId;
+      document.getElementById('delete-btn').disabled = !state.selectedId;
+    }
 
     function editSelectedEmployee() {
-      if (selectedEmployeeIndex === -1) return;
-      
-      const employee = currentEmployees[selectedEmployeeIndex];
-      const headers = ['Employee ID', 'First Name', 'Last Name', 'Email', 'Phone', 'Job Title', 'Department', 'Manager', 'Start Date', 'Employment Status', 'Office Location', 'Emergency Contact Name', 'Emergency Contact Phone', 'Birth Date', 'Address', 'Salary', 'Performance Rating', 'Notes'];
-      
-      switchTab('add');
-      
-      setTimeout(() => {
-        document.getElementById('firstName').value = employee[1] || '';
-        document.getElementById('lastName').value = employee[2] || '';
-        document.getElementById('email').value = employee[3] || '';
-        document.getElementById('phone').value = employee[4] || '';
-        document.getElementById('jobTitle').value = employee[5] || '';
-        document.getElementById('department').value = employee[6] || '';
-        document.getElementById('manager').value = employee[7] || '';
-        document.getElementById('startDate').value = employee[8] || '';
-        document.getElementById('employmentStatus').value = employee[9] || 'Active';
-        document.getElementById('officeLocation').value = employee[10] || '';
-        document.getElementById('emergencyContactName').value = employee[11] || '';
-        document.getElementById('emergencyContactPhone').value = employee[12] || '';
-        document.getElementById('birthDate').value = employee[13] || '';
-        document.getElementById('address').value = employee[14] || '';
-        document.getElementById('salary').value = employee[15] || '';
-        document.getElementById('notes').value = employee[17] || '';
-        
-        const submitBtn = document.querySelector('#employee-form .btn-primary');
-        submitBtn.textContent = 'Update Employee';
-        
-        document.getElementById('employee-form').onsubmit = function(e) {
-          e.preventDefault();
-          updateEmployee();
-        };
-      }, 100);
-    }
-
-    function updateEmployee() {
-      const formData = new FormData(document.getElementById('employee-form'));
-      const employeeData = Object.fromEntries(formData.entries());
-      
-      const actualRowIndex = allEmployees.findIndex(emp => emp === currentEmployees[selectedEmployeeIndex]);
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success) {
-            showAlert('Employee updated successfully!', 'success');
-            resetForm();
-            loadEmployees();
-            switchTab('directory');
-          } else {
-            showAlert(result.message, 'error');
-          }
-        })
-        .withFailureHandler(handleError)
-        .updateEmployee(actualRowIndex, employeeData);
+      if (!state.selectedId) return;
+      const button = document.getElementById('edit-btn');
+      setBusy(button, true, 'Loading...');
+      callServer('getEmployee', [state.selectedId], function(result) {
+        setBusy(button, false);
+        updateSelectionButtons();
+        if (!handleResult(result)) return;
+        const employee = result.employee;
+        document.getElementById('employee-form').reset();
+        FORM_FIELDS.forEach(function(field) {
+          if (field === 'employmentStatus') setSelect(field, employee.status);
+          else if (field === 'salary') setField(field, employee.salary);
+          else setField(field, employee[field]);
+        });
+        state.editingId = employee.employeeId;
+        document.getElementById('form-title').textContent = 'Edit ' + employee.name + ' (' + employee.employeeId + ')';
+        document.getElementById('save-employee-btn').textContent = 'Update Employee';
+        document.getElementById('clear-form-btn').textContent = 'Cancel';
+        document.getElementById('add-options').style.display = 'none';
+        switchTab('add');
+      }, function() {
+        setBusy(button, false);
+        updateSelectionButtons();
+      });
     }
 
     function deleteSelectedEmployee() {
-      if (selectedEmployeeIndex === -1) return;
-      
-      const employee = currentEmployees[selectedEmployeeIndex];
-      const name = `${employee[1]} ${employee[2]}`;
-      
-      if (!confirm(`Are you sure you want to delete ${name}?`)) return;
-      
-      const actualRowIndex = allEmployees.findIndex(emp => emp === currentEmployees[selectedEmployeeIndex]);
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success) {
-            showAlert('Employee deleted successfully!', 'success');
-            loadEmployees();
-          } else {
-            showAlert(result.message, 'error');
-          }
-        })
-        .withFailureHandler(handleError)
-        .deleteEmployee(actualRowIndex);
+      const employee = selectedEmployee(state.selectedId);
+      if (!employee || !confirm('Delete ' + employee.name + ' (' + employee.employeeId + ') from the Employee Directory? This removes their row.')) return;
+      callServer('deleteEmployee', [employee.employeeId], function(result) {
+        if (!handleResult(result)) return;
+        showMessage(result.message, 'success');
+        if (state.editingId === employee.employeeId) clearForm();
+        state.selectedId = null;
+        loadEmployees();
+      });
+    }
+
+    // ----- add / edit -----
+
+    function applyAddDefaults() {
+      const settings = state.settings || { autoCreateOnboarding: true, sendWelcomeEmail: true };
+      document.getElementById('createOnboarding').checked = !!settings.autoCreateOnboarding;
+      document.getElementById('sendWelcomeEmail').checked = !!settings.sendWelcomeEmail;
     }
 
     function clearForm() {
       document.getElementById('employee-form').reset();
-      resetForm();
+      state.editingId = null;
+      document.getElementById('form-title').textContent = 'Add Employee';
+      document.getElementById('save-employee-btn').textContent = 'Add Employee';
+      document.getElementById('clear-form-btn').textContent = 'Clear Form';
+      document.getElementById('add-options').style.display = 'block';
+      applyAddDefaults();
     }
 
-    function resetForm() {
-      const submitBtn = document.querySelector('#employee-form .btn-primary');
-      submitBtn.textContent = 'Add Employee';
-      
-      document.getElementById('employee-form').onsubmit = function(e) {
-        e.preventDefault();
-        const formData = new FormData(this);
-        const employeeData = Object.fromEntries(formData.entries());
-        
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Adding...';
-        
-        google.script.run
-          .withSuccessHandler(function(result) {
-            if (result.success) {
-              showAlert('Employee added successfully!', 'success');
-              document.getElementById('employee-form').reset();
-              loadEmployees();
-            } else {
-              showAlert(result.message, 'error');
-            }
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Add Employee';
-          })
-          .withFailureHandler(function(error) {
-            handleError(error);
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Add Employee';
-          })
-          .addEmployee(employeeData);
+    function saveEmployee(event) {
+      event.preventDefault();
+      const data = {};
+      FORM_FIELDS.forEach(function(field) { data[field] = fieldValue(field); });
+      const button = document.getElementById('save-employee-btn');
+      const editingId = state.editingId;
+      setBusy(button, true, editingId ? 'Updating...' : 'Adding...');
+      const failed = function() { setBusy(button, false); };
+      if (editingId) {
+        callServer('updateEmployee', [editingId, data], function(result) {
+          setBusy(button, false);
+          if (!handleResult(result)) return;
+          showMessage(result.message, 'success');
+          clearForm();
+          state.selectedId = editingId;
+          switchTab('directory');
+        }, failed);
+        return;
+      }
+      data.createOnboarding = document.getElementById('createOnboarding').checked;
+      data.sendWelcomeEmail = document.getElementById('sendWelcomeEmail').checked;
+      callServer('addEmployee', [data], function(result) {
+        setBusy(button, false);
+        if (!handleResult(result)) return;
+        showMessage(result.message, result.welcomeEmailReason && !result.welcomeEmailSent ? 'warning' : 'success');
+        clearForm();
+        loadEmployees();
+      }, failed);
+    }
+
+    // ----- onboarding -----
+
+    function fillOnboardSelect() {
+      const select = document.getElementById('onboard-employee');
+      const current = select.value;
+      select.innerHTML = '<option value="">Choose an employee...</option>' + state.employees.map(function(employee) {
+        const label = employee.name + ' (' + employee.employeeId + ')' + (employee.status === 'Active' ? '' : ' – ' + employee.status);
+        return '<option value="' + escapeHtml(employee.employeeId) + '">' + escapeHtml(label) + '</option>';
+      }).join('');
+      if (selectedEmployee(current)) select.value = current;
+    }
+
+    function chosenEmployeeId() {
+      const id = document.getElementById('onboard-employee').value;
+      if (!id) showMessage('Choose an employee first.', 'error');
+      return id;
+    }
+
+    function checklistDone(button) {
+      return function(result) {
+        setBusy(button, false);
+        if (handleResult(result)) showMessage(result.message, 'success');
       };
     }
 
-    function loadEmployeeOptions() {
-      const select = document.getElementById('onboard-employee');
-      select.innerHTML = '<option value="">Choose an employee...</option>';
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success && result.data.length > 0) {
-            result.data.forEach((employee, index) => {
-              const name = `${employee[1]} ${employee[2]}`;
-              const id = employee[0];
-              select.innerHTML += `<option value="${index}">${escapeHtml(name)} (${escapeHtml(id)})</option>`;
-            });
-          }
-        })
-        .getAllEmployees();
+    function createOnboarding() {
+      const id = chosenEmployeeId();
+      if (!id) return;
+      const button = document.getElementById('onboarding-btn');
+      setBusy(button, true, 'Creating...');
+      callServer('createOnboardingChecklist', [id], checklistDone(button), function() { setBusy(button, false); });
     }
 
-    function createOnboardingChecklist() {
-      const selectElement = document.getElementById('onboard-employee');
-      const selectedIndex = selectElement.value;
-      
-      if (!selectedIndex) {
-        showAlert('Please select an employee first.', 'error');
-        return;
-      }
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success && result.data.length > 0) {
-            const employee = result.data[selectedIndex];
-            const employeeId = employee[0];
-            const employeeName = `${employee[1]} ${employee[2]}`;
-            
-            google.script.run
-              .withSuccessHandler(function(result) {
-                if (result.success) {
-                  showAlert(result.message, 'success');
-                } else {
-                  showAlert(result.message, 'error');
-                }
-              })
-              .withFailureHandler(handleError)
-              .createOnboardingChecklist(employeeId, employeeName);
-          }
-        })
-        .getAllEmployees();
+    function createOffboarding() {
+      const id = chosenEmployeeId();
+      if (!id) return;
+      const button = document.getElementById('offboarding-btn');
+      setBusy(button, true, 'Creating...');
+      callServer('createOffboardingChecklist', [id, fieldValue('last-day')], checklistDone(button), function() { setBusy(button, false); });
     }
 
-    function createOffboardingChecklist() {
-      const selectElement = document.getElementById('onboard-employee');
-      const selectedIndex = selectElement.value;
-      
-      if (!selectedIndex) {
-        showAlert('Please select an employee first.', 'error');
-        return;
-      }
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success && result.data.length > 0) {
-            const employee = result.data[selectedIndex];
-            const employeeId = employee[0];
-            const employeeName = `${employee[1]} ${employee[2]}`;
-            
-            google.script.run
-              .withSuccessHandler(function(result) {
-                if (result.success) {
-                  showAlert(result.message, 'success');
-                } else {
-                  showAlert(result.message, 'error');
-                }
-              })
-              .withFailureHandler(handleError)
-              .createOffboardingChecklist(employeeId, employeeName);
-          }
-        })
-        .getAllEmployees();
+    function sendWelcomeEmail() {
+      const id = chosenEmployeeId();
+      if (!id) return;
+      if (!window.confirm('Send the welcome email to this employee now?')) return;
+      const button = document.getElementById('welcome-btn');
+      setBusy(button, true, 'Sending...');
+      callServer('resendWelcomeEmail', [id], function(result) {
+        setBusy(button, false);
+        if (handleResult(result)) showMessage(result.message, 'success');
+      }, function() { setBusy(button, false); });
     }
 
     function setupTemplates() {
-      google.script.run
-        .withSuccessHandler(function() {
-          showAlert('Templates setup successfully!', 'success');
-        })
-        .withFailureHandler(handleError)
-        .setupOnboardingTemplates();
+      callServer('setupChecklistTemplates', [], function(result) {
+        if (handleResult(result)) showMessage(result.message, 'success');
+      });
     }
 
-    function viewTemplates() {
-      showAlert('Please check the "Onboarding Checklist" and "Offboarding Checklist" sheets.', 'info');
+    function openOnboardingTemplate() {
+      callServer('openChecklistTemplate', ['onboarding'], function(result) {
+        if (handleResult(result)) showMessage(result.message, 'info');
+      });
+    }
+
+    function openOffboardingTemplate() {
+      callServer('openChecklistTemplate', ['offboarding'], function(result) {
+        if (handleResult(result)) showMessage(result.message, 'info');
+      });
+    }
+
+    // ----- reports -----
+
+    function loadStats() {
+      document.getElementById('quick-stats').innerHTML = '<div class="loading">Loading statistics...</div>';
+      callServer('getDirectoryStats', [], renderStats, function() {
+        document.getElementById('quick-stats').innerHTML = '';
+      });
+    }
+
+    function statTable(title, items) {
+      if (!items.length) return '';
+      return '<div class="employee-name" style="margin-top: 6px;">' + escapeHtml(title) + '</div><table class="stat-table">' +
+        items.map(function(item) {
+          return '<tr><td>' + escapeHtml(item.name) + '</td><td class="number">' + escapeHtml(item.count) + '</td></tr>';
+        }).join('') + '</table>';
+    }
+
+    function renderStats(result) {
+      const box = document.getElementById('quick-stats');
+      if (!handleResult(result)) {
+        box.innerHTML = '<div class="empty-state-subtext">' + escapeHtml(result && result.notSetUp ? 'Set up the Employee Directory to see statistics.' : 'Could not load the statistics.') + '</div>';
+        return;
+      }
+      document.getElementById('report-total').textContent = result.total;
+      document.getElementById('report-current').textContent = result.current;
+      if (!result.total) {
+        box.innerHTML = '<div class="empty-state-subtext">No employees yet.</div>';
+        return;
+      }
+      const soon = result.startingSoon.map(function(item) {
+        return { name: item.name + ' – ' + formatDay(item.startDate), count: item.department || '' };
+      });
+      box.innerHTML = statTable('Departments (current employees)', result.departments) +
+        statTable('Employment status', result.statuses) +
+        statTable('Tenure (current employees)', result.tenure) +
+        (result.averageTenureYears === null ? '' : '<div class="hint">Average tenure: ' + escapeHtml(result.averageTenureYears) + ' years</div>') +
+        statTable('Starting in the next 30 days', soon);
     }
 
     function generateReport() {
-      const btn = event.target;
-      btn.disabled = true;
-      btn.textContent = 'Generating...';
-      
-      google.script.run
-        .withSuccessHandler(function() {
-          showAlert('HR Report generated successfully! Check the "HR Report" sheet.', 'success');
-          btn.disabled = false;
-          btn.textContent = 'Generate HR Report';
-        })
-        .withFailureHandler(function(error) {
-          handleError(error);
-          btn.disabled = false;
-          btn.textContent = 'Generate HR Report';
-        })
-        .generateHRReport();
+      const button = document.getElementById('report-btn');
+      setBusy(button, true, 'Generating...');
+      callServer('createHRReport', [], function(result) {
+        setBusy(button, false);
+        if (handleResult(result)) showMessage(result.message, 'success');
+      }, function() { setBusy(button, false); });
     }
 
-    // Export is a two-step flow: choose columns, then confirm. Sensitive columns
-    // are unchecked by default so personal data is never exported by accident.
+    // Export is two steps: choose the columns, then confirm in a dialog that names the sensitive ones.
+    // Sensitive columns are unchecked by default so personal data is never exported by accident.
     function startExport() {
-      const btn = event.target;
-      btn.disabled = true;
-      btn.textContent = 'Loading...';
-
-      google.script.run
-        .withSuccessHandler(function(info) {
-          btn.disabled = false;
-          btn.textContent = 'Export Data';
-
-          if (!info.success) {
-            showAlert(info.message, 'error');
-            return;
-          }
-
-          const list = document.getElementById('export-column-list');
-          list.innerHTML = '';
-
-          info.headers.forEach(function(header, index) {
-            const isSensitive = info.sensitiveHeaders.indexOf(header) !== -1;
-            const id = 'export-col-' + index;
-            const wrapper = document.createElement('div');
-            wrapper.style.margin = '4px 0';
-
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.id = id;
-            checkbox.value = header;
-            checkbox.checked = !isSensitive;
-            checkbox.className = 'export-column';
-
-            const label = document.createElement('label');
-            label.setAttribute('for', id);
-            label.style.display = 'inline';
-            label.style.marginLeft = '6px';
-            label.textContent = header + (isSensitive ? ' (sensitive)' : '');
-
-            wrapper.appendChild(checkbox);
-            wrapper.appendChild(label);
-            list.appendChild(wrapper);
-          });
-
-          document.getElementById('export-warning').textContent = info.sensitiveHeaders.length
-            ? 'Sensitive columns (' + info.sensitiveHeaders.join(', ') +
-              ') are unchecked by default. Tick one only if the export genuinely needs it.'
-            : 'No sensitive personal columns were found in this directory.';
-
-          document.getElementById('export-options').style.display = 'block';
-        })
-        .withFailureHandler(function(error) {
-          btn.disabled = false;
-          btn.textContent = 'Export Data';
-          handleError(error);
-        })
-        .getEmployeeExportInfo();
+      const button = document.getElementById('export-btn');
+      setBusy(button, true, 'Loading...');
+      callServer('getEmployeeExportInfo', [], function(info) {
+        setBusy(button, false);
+        if (!handleResult(info)) return;
+        const list = document.getElementById('export-column-list');
+        list.innerHTML = '';
+        info.headers.forEach(function(header, index) {
+          const sensitive = info.sensitiveHeaders.indexOf(header) !== -1;
+          const label = document.createElement('label');
+          label.className = 'checkbox';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.className = 'export-column';
+          box.value = header;
+          box.checked = !sensitive;
+          label.appendChild(box);
+          label.appendChild(document.createTextNode(' ' + header + (sensitive ? ' (sensitive)' : '')));
+          list.appendChild(label);
+        });
+        document.getElementById('export-warning').textContent = info.sensitiveHeaders.length
+          ? 'Sensitive columns (' + info.sensitiveHeaders.join(', ') + ') are unchecked. Tick one only if the export needs it. The CSV is saved in a "PeopleFlow Exports" folder in your Drive, private to you.'
+          : 'No sensitive personal columns were found. The CSV is saved in a "PeopleFlow Exports" folder in your Drive, private to you.';
+        document.getElementById('export-options').style.display = 'block';
+      }, function() { setBusy(button, false); });
     }
 
     function cancelExport() {
@@ -1240,103 +788,44 @@
     }
 
     function confirmExport() {
-      const btn = event.target;
       const excludeColumns = [];
-      document.querySelectorAll('.export-column').forEach(function(checkbox) {
-        if (!checkbox.checked) excludeColumns.push(checkbox.value);
+      document.querySelectorAll('.export-column').forEach(function(box) {
+        if (!box.checked) excludeColumns.push(box.value);
       });
-
-      btn.disabled = true;
-      btn.textContent = 'Exporting...';
-
-      google.script.run
-        .withSuccessHandler(function(result) {
-          btn.disabled = false;
-          btn.textContent = 'Export Selected Columns';
-
-          if (result.success) {
-            document.getElementById('export-options').style.display = 'none';
-            showAlert(result.message, 'success');
-          } else if (result.cancelled) {
-            showAlert(result.message, 'info');
-          } else {
-            showAlert(result.message, 'error');
-          }
-        })
-        .withFailureHandler(function(error) {
-          btn.disabled = false;
-          btn.textContent = 'Export Selected Columns';
-          handleError(error);
-        })
-        .exportEmployeeData({ confirmed: true, excludeColumns: excludeColumns });
+      const button = document.getElementById('export-confirm-btn');
+      setBusy(button, true, 'Exporting...');
+      callServer('exportEmployeeData', [{ confirmed: true, excludeColumns: excludeColumns }], function(result) {
+        setBusy(button, false);
+        if (result && result.cancelled) {
+          showMessage(result.message, 'info');
+          return;
+        }
+        if (!handleResult(result)) return;
+        document.getElementById('export-options').style.display = 'none';
+        showMessage(result.message, 'success');
+        const link = document.createElement('a');
+        link.href = result.fileUrl;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Open ' + result.fileName;
+        const box = document.getElementById('message-area');
+        box.appendChild(link);
+      }, function() { setBusy(button, false); });
     }
 
-    function loadReportData() {
-      document.getElementById('quick-stats').innerHTML = '<div class="loading">Loading statistics...</div>';
-      loadHeadcount();
+    // ----- org chart and headcount -----
 
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success) {
-            const data = result.data;
-            const departments = {};
-            const statuses = {};
-            
-            data.forEach(employee => {
-              const dept = employee[6] || 'Unassigned';
-              const status = employee[9] || 'Unknown';
-              
-              departments[dept] = (departments[dept] || 0) + 1;
-              statuses[status] = (statuses[status] || 0) + 1;
-            });
-            
-            let statsHtml = '<h4>Department Breakdown:</h4>';
-            Object.entries(departments).forEach(([dept, count]) => {
-              statsHtml += `<div>${escapeHtml(dept)}: ${escapeHtml(count)}</div>`;
-            });
-
-            statsHtml += '<h4>Status Breakdown:</h4>';
-            Object.entries(statuses).forEach(([status, count]) => {
-              statsHtml += `<div>${escapeHtml(status)}: ${escapeHtml(count)}</div>`;
-            });
-            
-            document.getElementById('quick-stats').innerHTML = statsHtml;
-          }
-        })
-        .getAllEmployees();
-    }
-
-    // Org chart: the hierarchy is derived server-side from the Manager column in
-    // one batched read. Anything the data cannot support — a manager who is not
-    // in the directory, an ambiguous name, a reporting cycle — is shown here
-    // rather than smoothed over.
     function renderOrgNodes(nodes, flagged) {
       return nodes.map(function(node) {
-        // Indentation is capped so a deep hierarchy cannot push the 300px
-        // sidebar into horizontal scrolling.
+        // Indentation is capped so a deep hierarchy cannot push the 300px sidebar into horizontal scrolling.
         const indent = Math.min(Number(node.depth) || 0, 8) * 12 + 6;
-
-        const meta = [];
-        if (node.jobTitle) meta.push(node.jobTitle);
-        if (node.department) meta.push(node.department);
-        if (node.status) meta.push(node.status);
-        if (node.directReports > 0) {
-          meta.push(node.directReports + ' direct / ' + node.totalReports + ' total');
-        }
-
+        const meta = [node.jobTitle, node.department, node.status].filter(function(part) { return part; });
+        if (node.directReports > 0) meta.push(node.directReports + ' direct / ' + node.totalReports + ' total');
         const issue = node.rootReason || (node.inCycle ? 'Part of a reporting cycle' : '');
-        let issueHtml = '';
-        if (issue) {
-          issueHtml = '<div class="org-node-issue">' + escapeHtml(issue) + '</div>';
-        }
-
-        const className = (flagged || node.inCycle) ? 'org-node org-flagged' : 'org-node';
-
-        return '<div class="' + escapeHtml(className) + '" style="padding-left: ' + escapeHtml(indent) + 'px;">' +
+        return '<div class="org-node' + (flagged || node.inCycle ? ' org-flagged' : '') + '" style="padding-left: ' + indent + 'px;">' +
           '<div class="org-node-name">' + escapeHtml(node.name) + '</div>' +
           '<div class="org-node-meta">' + escapeHtml(meta.join(' • ')) + '</div>' +
-          issueHtml +
-          '</div>';
+          (issue ? '<div class="org-node-issue">' + escapeHtml(issue) + '</div>' : '') + '</div>';
       }).join('');
     }
 
@@ -1350,208 +839,90 @@
         ['Manager name ambiguous', model.ambiguousCount],
         ['Employees in a reporting cycle', model.cycleMemberCount]
       ];
-
-      let html = '';
-      rows.forEach(function(row) {
-        html += '<div class="panel-row"><span>' + escapeHtml(row[0]) + '</span>' +
-          '<strong>' + escapeHtml(row[1]) + '</strong></div>';
-      });
-
-      if (model.cycles.length > 0) {
-        html += '<h5>Reporting cycles</h5>';
-        model.cycles.forEach(function(cycle) {
-          html += '<div class="org-node-issue">' + escapeHtml(cycle.join(' -> ')) + '</div>';
-        });
+      let html = rows.map(function(row) {
+        return '<div class="panel-row"><span>' + escapeHtml(row[0]) + '</span><strong>' + escapeHtml(row[1]) + '</strong></div>';
+      }).join('');
+      if (model.cycles.length) {
+        html += '<h5>Reporting cycles</h5>' + model.cycles.map(function(cycle) {
+          return '<div class="org-node-issue">' + escapeHtml(cycle.join(' -> ')) + '</div>';
+        }).join('');
       }
-
-      if (model.message) {
-        html += '<div class="panel-note">' + escapeHtml(model.message) + '</div>';
-      }
-
+      if (model.message) html += '<div class="panel-note">' + escapeHtml(model.message) + '</div>';
       return html;
     }
 
     function loadOrgChart() {
       const summary = document.getElementById('org-summary');
       const tree = document.getElementById('org-tree');
-      summary.innerHTML = '<div class="loading">Building org chart...</div>';
+      const button = document.getElementById('org-build-btn');
+      setBusy(button, true, 'Building...');
       tree.style.display = 'none';
-
-      google.script.run
-        .withSuccessHandler(function(model) {
-          if (!model.success) {
-            const failure = '<div class="org-node-issue">' + escapeHtml(model.message) + '</div>';
-            summary.innerHTML = failure;
-            tree.style.display = 'none';
-            return;
-          }
-
-          const summaryHtml = renderOrgSummary(model);
-          summary.innerHTML = summaryHtml;
-
-          let treeHtml = '';
-          if (model.tree.length > 0) {
-            treeHtml += '<div class="org-section-title">Reporting hierarchy</div>';
-            treeHtml += renderOrgNodes(model.tree, false);
-          }
-          if (model.unplaced.length > 0) {
-            treeHtml += '<div class="org-section-title">Unresolved reporting lines</div>';
-            treeHtml += renderOrgNodes(model.unplaced, true);
-          }
-
-          if (!treeHtml) {
-            tree.style.display = 'none';
-            return;
-          }
-
-          tree.innerHTML = treeHtml;
+      callServer('getOrgChart', [], function(model) {
+        setBusy(button, false);
+        if (!handleResult(model)) return;
+        summary.innerHTML = renderOrgSummary(model);
+        let html = '';
+        if (model.tree.length) html += '<div class="org-section-title">Reporting hierarchy</div>' + renderOrgNodes(model.tree, false);
+        if (model.unplaced.length) html += '<div class="org-section-title">Unresolved reporting lines</div>' + renderOrgNodes(model.unplaced, true);
+        if (html) {
+          tree.innerHTML = html;
           tree.style.display = 'block';
-        })
-        .withFailureHandler(function(error) {
-          summary.innerHTML = '<div class="org-node-issue">Could not build the org chart.</div>';
-          handleError(error);
-        })
-        .getOrgChart();
+        }
+      }, function() { setBusy(button, false); });
     }
 
     function writeOrgChart() {
-      const btn = event.target;
-      btn.disabled = true;
-      btn.textContent = 'Writing...';
-
-      google.script.run
-        .withSuccessHandler(function(result) {
-          btn.disabled = false;
-          btn.textContent = 'Write to Sheet';
-
-          if (result.success) {
-            showAlert(result.message, 'success');
-          } else if (result.cancelled) {
-            showAlert(result.message, 'info');
-          } else {
-            showAlert(result.message, 'error');
-          }
-        })
-        .withFailureHandler(function(error) {
-          btn.disabled = false;
-          btn.textContent = 'Write to Sheet';
-          handleError(error);
-        })
-        .writeOrgChartToSheet();
+      const button = document.getElementById('org-write-btn');
+      setBusy(button, true, 'Writing...');
+      callServer('writeOrgChartToSheet', [], function(result) {
+        setBusy(button, false);
+        if (result && result.cancelled) {
+          showMessage(result.message, 'info');
+          return;
+        }
+        if (handleResult(result)) showMessage(result.message, 'success');
+      }, function() { setBusy(button, false); });
     }
 
-    // Headcount comes only from dates the sheet actually records. Turnover is
-    // reported when a leaving-date column exists and is left unreported when it
-    // does not, with the reason stated.
     function renderCountList(title, items) {
-      if (!items || items.length === 0) return '';
-
-      let html = '<h5>' + escapeHtml(title) + '</h5>';
-      items.forEach(function(item) {
-        html += '<div class="panel-row"><span>' + escapeHtml(item.label) + '</span>' +
-          '<strong>' + escapeHtml(item.count) + '</strong></div>';
-      });
-      return html;
+      if (!items || !items.length) return '';
+      return '<h5>' + escapeHtml(title) + '</h5>' + items.map(function(item) {
+        return '<div class="panel-row"><span>' + escapeHtml(item.label) + '</span><strong>' + escapeHtml(item.count) + '</strong></div>';
+      }).join('');
     }
 
     function loadHeadcount() {
       const panel = document.getElementById('headcount-panel');
-      panel.innerHTML = '<div class="loading">Loading headcount...</div>';
-
-      google.script.run
-        .withSuccessHandler(function(summary) {
-          if (!summary.success) {
-            panel.innerHTML = '<div class="org-node-issue">' + escapeHtml(summary.message) + '</div>';
-            return;
-          }
-
-          let html = '<div class="panel-row"><span>Employees on record</span>' +
-            '<strong>' + escapeHtml(summary.totalEmployees) + '</strong></div>';
-
-          html += renderCountList('By employment status', summary.byStatus);
-          html += renderCountList('By department', summary.byDepartment);
-          html += renderCountList('Hires by year (from Start Date)', summary.hiresByYear);
-          html += renderCountList('Exits by year', summary.exitsByYear);
-
-          if (summary.missingStartDates > 0) {
-            html += '<div class="panel-note">' + escapeHtml(summary.missingStartDates) +
-              ' employee row(s) have no usable Start Date and are not counted in the hires above.</div>';
-          }
-
-          if (summary.message) {
-            html += '<div class="panel-note">' + escapeHtml(summary.message) + '</div>';
-          }
-
-          if (summary.turnoverNote) {
-            html += '<div class="panel-note">' + escapeHtml(summary.turnoverNote) + '</div>';
-          }
-
-          panel.innerHTML = html;
-        })
-        .withFailureHandler(function(error) {
-          panel.innerHTML = '<div class="org-node-issue">Could not load headcount figures.</div>';
-          handleError(error);
-        })
-        .getHeadcountSummary();
-    }
-
-    function loadSettings() {
-      google.script.run
-        .withSuccessHandler(function(settings) {
-          document.getElementById('companyName').value = settings.companyName || '';
-          document.getElementById('hrEmail').value = settings.hrEmail || '';
-          document.getElementById('notificationEmail').value = settings.notificationEmail || '';
-          document.getElementById('sendWelcomeEmail').checked = settings.sendWelcomeEmail;
-          document.getElementById('autoCreateOnboarding').checked = settings.autoCreateOnboarding;
-        })
-        .getSettings();
-    }
-
-    document.getElementById('settings-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const formData = new FormData(this);
-      const settings = {
-        companyName: formData.get('companyName'),
-        hrEmail: formData.get('hrEmail'),
-        notificationEmail: formData.get('notificationEmail'),
-        sendWelcomeEmail: formData.has('sendWelcomeEmail'),
-        autoCreateOnboarding: formData.has('autoCreateOnboarding')
-      };
-      
-      google.script.run
-        .withSuccessHandler(function(result) {
-          if (result.success) {
-            showAlert('Settings saved successfully!', 'success');
-          } else {
-            showAlert(result.message, 'error');
-          }
-        })
-        .withFailureHandler(handleError)
-        .saveSettings(settings);
-    });
-
-    function showAlert(message, type) {
-      const alertDiv = document.createElement('div');
-      alertDiv.className = `alert alert-${type}`;
-      alertDiv.textContent = message;
-      
-      const container = document.querySelector('.container');
-      container.insertBefore(alertDiv, container.firstChild.nextSibling);
-      
-      setTimeout(() => {
-        if (alertDiv.parentNode) {
-          alertDiv.parentNode.removeChild(alertDiv);
+      callServer('getHeadcountSummary', [], function(summary) {
+        if (!handleResult(summary)) {
+          panel.innerHTML = '<div class="panel-note">' + escapeHtml(summary && summary.notSetUp ? 'Set up the Employee Directory to see headcount figures.' : 'Could not load the headcount figures.') + '</div>';
+          return;
         }
-      }, 5000);
+        let html = '<div class="panel-row"><span>Employees on record</span><strong>' + escapeHtml(summary.totalEmployees) + '</strong></div>' +
+          renderCountList('By employment status', summary.byStatus) +
+          renderCountList('By department', summary.byDepartment) +
+          renderCountList('Hires by year (from Start Date)', summary.hiresByYear) +
+          renderCountList('Exits by year', summary.exitsByYear);
+        if (summary.missingStartDates > 0) {
+          html += '<div class="panel-note">' + escapeHtml(summary.missingStartDates) + ' employee row(s) have no usable Start Date and are not counted in the hires above.</div>';
+        }
+        if (summary.message) html += '<div class="panel-note">' + escapeHtml(summary.message) + '</div>';
+        if (summary.turnoverNote) html += '<div class="panel-note">' + escapeHtml(summary.turnoverNote) + '</div>';
+        panel.innerHTML = html;
+      }, function() {
+        panel.innerHTML = '<div class="panel-note">Could not load the headcount figures.</div>';
+      });
     }
 
-    function handleError(error) {
-      console.error('Error:', error);
-      showAlert('An error occurred: ' + error.toString(), 'error');
+    function openSettingsDialog() {
+      callServer('openSettings', [], function() {});
     }
+
+    // ----- start -----
 
     document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('employee-form').addEventListener('submit', saveEmployee);
+      applyAddDefaults();
       loadEmployees();
     });
   </script>

@@ -1,0 +1,35 @@
+{
+  "name": "peopleflow",
+  "displayName": "PeopleFlow",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Keep a searchable employee directory in your spreadsheet, create onboarding and offboarding checklists with due dates, and build simple HR reports.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://primus-izzy.github.io/PeopleFlow/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Primus-Izzy/PeopleFlow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Primus-Izzy/PeopleFlow/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check": "node tools/check-addon.mjs src",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:ui": "node --test \"test-ui/*.test.mjs\"",
+    "deploy": "node tools/deploy.mjs"
+  },
+  "devDependencies": {
+    "@google/clasp": "^3.4.1",
+    "@types/google-apps-script": "^2.0.18",
+    "acorn": "^8.19.0",
+    "acorn-walk": "^8.3.5",
+    "globals": "^15.15.0",
+    "playwright": "^1.63.0",
+    "typescript": "^5.9.3"
+  }
+}
